@@ -32,8 +32,8 @@ description: Fiche réalisation E5 — service de veille IA auto-hébergé sur R
         <div class="errors-head">Erreurs rencontrées et corrections</div>
         <div class="errors-body">
           <dl>
-            <dt>Disque USB instable pendant le formatage</dt>
-            <dd>Diagnostic via les journaux système : plantage du contrôleur USB (<code>xhci_hcd</code>) dû à une alimentation insuffisante du port du Pi. Correction : hub USB alimenté. Le formatage et le montage ont ensuite réussi.</dd>
+            <dt>Plateforme préparée en amont</dt>
+            <dd>Le Pi, son disque et Docker avaient été mis en place pour <a href="nextcloud-pi.html">Nextcloud</a> ; le diagnostic de l'alimentation USB est décrit dans cette fiche.</dd>
             <dt>Choix entre script manuel, tableau de bord et service persistant</dt>
             <dd>Trois options comparées. Le service Docker persistant a été retenu pour la disponibilité continue et la reproductibilité du déploiement.</dd>
           </dl>
@@ -46,7 +46,6 @@ description: Fiche réalisation E5 — service de veille IA auto-hébergé sur R
       <h2>Compétences mobilisées (bloc 1)</h2>
       <ul>
         <li><span class="comp-id">C1.1</span> Gérer le patrimoine informatique — continuité de service, stockage, sauvegarde.</li>
-        <li><span class="comp-id">C1.2</span> Répondre aux incidents — diagnostic matériel (alimentation USB).</li>
         <li><span class="comp-id">C1.5</span> Mettre à disposition un service — déploiement conteneurisé.</li>
         <li><span class="comp-id">C1.6</span> Organiser son développement professionnel — outils et stratégie de veille.</li>
       </ul>
