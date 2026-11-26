@@ -1,0 +1,72 @@
+title: NeoDesk
+description: Fiche réalisation E5 — NeoDesk, portail de gestion de parc et d'incidents construit, durci et rendu hautement disponible chez SCC France.
+---
+      <span class="eyebrow">Réalisation en entreprise</span>
+      <h1>NeoDesk — portail de gestion de parc et d'incidents</h1>
+      <p class="lead">Construction d'un système d'information complet, puis durcissement et mise en haute disponibilité sur cinq versions successives, chacune restituée à mon maître d'apprentissage.</p>
+
+      <dl class="meta">
+        <div><dt>Organisation</dt><dd>SCC France — Innovation &amp; Technologies</dd></div>
+        <div><dt>Période</dt><dd>Septembre à novembre 2026 (en cours)</dd></div>
+        <div><dt>Rôle</dt><dd>Développeur et administrateur, mission individuelle encadrée</dd></div>
+        <div><dt>Dépôt</dt><dd>GitHub privé (code consultable sur demande)</dd></div>
+      </dl>
+
+      <h2>Contexte</h2>
+      <p>À mon arrivée chez SCC France, mon maître d'apprentissage m'a confié une suite de missions appelées NeoDesk : construire de zéro un portail de gestion de parc informatique et d'incidents, sous forme d'un carnet de mission par version, avec une restitution orale et un support de présentation à chaque étape.</p>
+
+      <h2>Besoin</h2>
+      <p>Disposer d'un système d'information complet, reproductible, sécurisé et exploitable : une application web, une base de données, un serveur web frontal, des sauvegardes testées et une documentation permettant à un tiers de redéployer l'ensemble.</p>
+
+      <h2>Démarche et versions</h2>
+      <h3>V1 — construire (5 jours, notée sur 100)</h3>
+      <p>Mise en place d'une VM Linux, conteneurisation avec Docker, application Flask, base PostgreSQL, Nginx en frontal avec TLS, procédure de sauvegarde et de restauration. Évaluation sur la compréhension des flux, le diagnostic, le fonctionnement, la restauration et la documentation.</p>
+      <h3>V2 — sécuriser et industrialiser</h3>
+      <p>Rôles PostgreSQL séparés, secrets Docker, tests automatisés et intégration continue, pool de connexions (psycopg 3), deux réseaux Docker distincts. Comparaison de Caddy et Nginx, avec choix argumenté. Interface bilingue et mode clair/sombre, code entièrement en anglais. Livraison en deux variantes, comme demandé : version autonome sans dépendance et version avec dépendances.</p>
+      <h3>V3 — « la version propre »</h3>
+      <p>Aucune fonctionnalité nouvelle : 32 missions de nettoyage, de validation (expressions régulières), de gestion des secrets et d'appropriation du code ligne par ligne. Terminée à 100 % avant de passer à la suite.</p>
+      <h3>V4 — « deux de tout » (haute disponibilité)</h3>
+      <p>Architecture 3-tiers multi-nœuds : répartiteur de charge avec adresse IP virtuelle, application sans état en plusieurs instances, PostgreSQL en actif/passif. Validation par un « game day » de sept scénarios de panne joués en direct.</p>
+      <h3>V5 — répartir pour de vrai (en cours)</h3>
+      <p>HAProxy en couches 4 et 7, bascule automatique de la base avec etcd et Patroni, objectif de temps de reprise minimal.</p>
+
+      <div class="errors">
+        <div class="errors-head">Erreurs rencontrées et corrections</div>
+        <div class="errors-body">
+          <dl>
+            <dt>V3 : semaine vécue comme difficile, sentiment d'être noyé</dt>
+            <dd>J'avais sous-estimé la charge de la relecture ligne par ligne. Correction : découpage en 32 missions suivies une à une, poursuite sur mon temps libre, et fin de version avant toute nouvelle fonctionnalité. Leçon retenue : ne pas enchaîner une version tant que la précédente a de la dette.</dd>
+            <dt>V4 : un réseau coupé entre les nœuds mettait tout le site à l'arrêt</dt>
+            <dd>Scénario identifié pendant le game day. Correction prévue en V5 : témoin (3<sup>e</sup> nœud) pour l'arbitrage, et promotion automatique de la base via Patroni.</dd>
+            <dt>V4 : réplication de la base non chiffrée</dt>
+            <dd>Point relevé par mon maître d'apprentissage. Correction planifiée : chiffrement TLS de la réplication, jugé prioritaire.</dd>
+            <dt>Choix du serveur frontal</dt>
+            <dd>Essai de Caddy en V2 pour comparer avec Nginx. Décision argumentée de conserver Nginx. <span class="todo">[À COMPLÉTER : les critères retenus]</span></dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Résultat</h2>
+      <p>Cinq versions livrées et restituées ; V3 terminée à 100 % (32/32 missions) ; V4 validée par sept scénarios de panne. Le projet sert aujourd'hui de base à un camarade de classe qui réalise sa propre V1 à partir d'un guide de mission que j'ai rédigé.</p>
+
+      <h2>Compétences mobilisées (bloc 1)</h2>
+      <ul>
+        <li><span class="comp-id">C1.1</span> Gérer le patrimoine informatique — sauvegardes, continuité de service, habilitations (rôles PostgreSQL).</li>
+        <li><span class="comp-id">C1.2</span> Répondre aux incidents — diagnostic et scénarios de panne du game day.</li>
+        <li><span class="comp-id">C1.4</span> Travailler en mode projet — carnet de mission, planification par version, restitution.</li>
+        <li><span class="comp-id">C1.5</span> Mettre à disposition un service — tests, déploiement reproductible, documentation.</li>
+        <li><span class="comp-id">C1.6</span> Organiser son développement professionnel — appropriation des concepts à chaque version.</li>
+      </ul>
+
+      <h2>Preuves</h2>
+      <ul class="proofs">
+        <li><a href="../documents/neodesk-v1-carnet-de-mission.pdf">Carnet de mission V1</a> <span class="todo">[PDF à déposer]</span></li>
+        <li><a href="../documents/neodesk-v4-presentation.pdf">Support de présentation V4 (game day)</a> <span class="todo">[PDF à déposer]</span></li>
+        <li><a href="../documents/neodesk-architecture.pdf">Schéma d'architecture V4/V5</a> <span class="todo">[PDF à déposer]</span></li>
+        <li>Captures d'écran de l'application et des tests de bascule <span class="todo">[à ajouter]</span></li>
+      </ul>
+
+      <h2>Bilan</h2>
+      <p>NeoDesk m'a appris à trancher et à argumenter mes décisions techniques, ce qui est ce que mon maître d'apprentissage attend en premier. J'ai aussi compris qu'un système « qui marche » n'est pas un système exploitable : les sauvegardes testées, la reproductibilité et la documentation font la différence.</p>
+
+      <p><a href="../realisations.html">← Toutes les réalisations</a></p>

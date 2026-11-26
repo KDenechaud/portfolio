@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookKeeper AI — Kilian Denechaud</title>
+<meta name="description" content="Fiche réalisation E5 — BookKeeper AI, plateforme comptable assistée par IA avec LLM local, FastAPI, Angular et PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="topbar"><button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div>
+    <a class="brand" href="../index.html">
+      <span class="brand-name"><span class="brand-mark"></span>Kilian Denechaud</span>
+      <span class="brand-sub">BTS SIO SLAM · Portfolio E5</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../parcours.html">Parcours</a>
+      <a href="../realisations.html" class="active">Réalisations</a>
+      <a href="../competences.html">Compétences</a>
+      <a href="../veille.html">Veille technologique</a>
+      <a href="../projet.html">Projet professionnel</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="sidebar-foot">
+      Alternant chez SCC France<br>
+      <a href="../mentions-legales.html">Mentions légales</a>
+    </div>
+  </aside>
+  <main class="main" id="content">
+    <div class="page">
+<span class="eyebrow">Projet personnel</span>
+      <h1>BookKeeper AI — plateforme comptable assistée par IA</h1>
+      <p class="lead">Extraction de factures, classification de documents, rapprochement bancaire et interrogation des données en langage naturel, avec un modèle de langage local par défaut pour garantir la confidentialité.</p>
+
+      <dl class="meta">
+        <div><dt>Contexte</dt><dd>Projet personnel, destiné à un service comptable de 4 à 5 personnes</dd></div>
+        <div><dt>Période</dt><dd>2026 (en cours)</dd></div>
+        <div><dt>Rôle</dt><dd>Conception, développement, déploiement</dd></div>
+        <div><dt>Stack</dt><dd>FastAPI, SQLAlchemy, Alembic, PostgreSQL, Angular 18, LangChain, Ollama, Chroma, Vault, Docker Compose</dd></div>
+      </dl>
+
+      <h2>Contexte</h2>
+      <p>Une petite équipe comptable, non technique, passe un temps important à ressaisir des factures, classer des documents et rapprocher des écritures bancaires. L'objectif est un outil simple pour des utilisateurs du quotidien, utilisable sans formation.</p>
+
+      <h2>Besoin</h2>
+      <ul>
+        <li>Extraire automatiquement les données de factures (fournisseur, montants, dates) et les contrôler.</li>
+        <li>Classer les documents et détecter des anomalies.</li>
+        <li>Rapprocher des relevés bancaires avec les écritures.</li>
+        <li>Interroger les données (Excel, CSV) en langage naturel.</li>
+        <li>Ne faire sortir aucune donnée confidentielle vers un service externe par défaut.</li>
+      </ul>
+
+      <h2>Démarche</h2>
+      <h3>Version 1 — prototype Streamlit</h3>
+      <p>Première version monolithique avec l'API Anthropic, déployée sur Streamlit Cloud et livrée en package à un client privé, avec intégration Google Drive/Sheets et base PostgreSQL. Elle a permis de valider l'usage mais a montré ses limites : code difficile à maintenir, dépendance à un LLM cloud.</p>
+      <h3>Refactorisation en architecture en couches</h3>
+      <p>Décomposition du fichier principal en modules interface / cœur métier (principe de responsabilité unique), et réécriture du détecteur d'anomalies selon un registre extensible (principe ouvert/fermé), pour ajouter un type d'anomalie sans modifier l'existant.</p>
+      <h3>Version 2 — plateforme</h3>
+      <p>Backend FastAPI avec migrations Alembic, frontend Angular, LLM local via Ollama par défaut (<code>ALLOW_CLOUD_LLM=false</code>), base vectorielle Chroma, gestion des secrets avec Vault, orchestration Docker Compose. Durcissement en cours pour atteindre le niveau de sécurité et d'exploitation du projet NeoDesk.</p>
+
+      <div class="errors">
+        <div class="errors-head">Erreurs rencontrées et corrections</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Prototype monolithique devenu ingérable</dt>
+            <dd>Tout le code dans un seul fichier. Correction : refactorisation en couches, un module par responsabilité, tests ajoutés avant modification.</dd>
+            <dt>Données comptables envoyées à un LLM cloud</dt>
+            <dd>Risque de confidentialité identifié. Correction : LLM local (Ollama) par défaut, l'usage d'un modèle cloud devient un choix explicite et désactivé.</dd>
+            <dt>Échéance de livraison du 1<sup>er</sup> octobre non tenue</dt>
+            <dd>Cause : charge des cours et de l'alternance sous-estimée. Correction : projet replanifié comme projet personnel prioritaire unique, les autres projets personnels étant mis en pause.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Résultat</h2>
+      <p>Version 1 livrée et utilisée ; version 2 en développement avec une architecture propre et un fonctionnement hors ligne par défaut. <span class="todo">[À COMPLÉTER : état exact au moment du dépôt]</span></p>
+
+      <h2>Compétences mobilisées (bloc 1)</h2>
+      <ul>
+        <li><span class="comp-id">C1.1</span> Gérer le patrimoine informatique — gestion des secrets, règles d'utilisation des données.</li>
+        <li><span class="comp-id">C1.3</span> Développer la présence en ligne — site exploitant les données de l'organisation, cadre juridique (confidentialité).</li>
+        <li><span class="comp-id">C1.4</span> Travailler en mode projet — planification, analyse des écarts (échéance manquée).</li>
+        <li><span class="comp-id">C1.5</span> Mettre à disposition un service — déploiement, accompagnement d'utilisateurs non techniques.</li>
+      </ul>
+
+      <h2>Preuves</h2>
+      <ul class="proofs">
+        <li><a href="../documents/bookkeeper-architecture.pdf">Schéma d'architecture V2</a> <span class="todo">[PDF à déposer]</span></li>
+        <li>Captures d'écran de l'interface <span class="todo">[à ajouter]</span></li>
+        <li>Dépôt GitHub <span class="todo">[lien à ajouter si rendu public]</span></li>
+      </ul>
+
+      <h2>Bilan</h2>
+      <p>Ce projet m'a fait passer du « ça marche » au « c'est maintenable » : architecture en couches, principes SOLID appliqués sur du code réel, et confidentialité traitée comme une exigence de conception et non comme une option.</p>
+
+      <p><a href="../realisations.html">← Toutes les réalisations</a></p>
+      <footer class="footer">© 2026 Kilian Denechaud · Portfolio réalisé en HTML/CSS, hébergé sur GitHub Pages.</footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

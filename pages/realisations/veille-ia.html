@@ -1,0 +1,64 @@
+title: Service de veille IA
+description: Fiche réalisation E5 — service de veille IA auto-hébergé sur Raspberry Pi, agrégateur RSS conteneurisé avec régénération quotidienne.
+---
+      <span class="eyebrow">Projet personnel</span>
+      <h1>Service de veille IA auto-hébergé</h1>
+      <p class="lead">Un agrégateur RSS conteneurisé sur Raspberry Pi, qui centralise chaque matin l'actualité de l'IA et les publications de recherche, pour alimenter ma veille technologique.</p>
+
+      <dl class="meta">
+        <div><dt>Contexte</dt><dd>Projet personnel, homelab</dd></div>
+        <div><dt>Période</dt><dd>2026</dd></div>
+        <div><dt>Rôle</dt><dd>Conception, développement, administration</dd></div>
+        <div><dt>Matériel</dt><dd>Raspberry Pi 4 (4 Go), disque USB 1 To, Raspberry Pi OS Lite</dd></div>
+      </dl>
+
+      <h2>Contexte</h2>
+      <p>Pour suivre un domaine qui évolue chaque semaine, je voulais un point d'entrée unique, disponible en continu, plutôt qu'un script lancé à la main ou une liste de favoris à consulter un par un.</p>
+
+      <h2>Besoin</h2>
+      <ul>
+        <li>Agréger des sources généralistes (blogs officiels des éditeurs, presse technologique) et des sources de recherche (arXiv).</li>
+        <li>Régénérer la synthèse automatiquement chaque matin.</li>
+        <li>Rester accessible en permanence sur le réseau local, sans dépendre de mon PC.</li>
+      </ul>
+
+      <h2>Démarche</h2>
+      <h3>Préparation de la plateforme</h3>
+      <p>Installation headless de Raspberry Pi OS Lite, accès SSH classique (choix délibéré de ne pas utiliser l'outil de connexion simplifié, pour apprendre SSH), mise à jour du système, formatage du disque externe en ext4 et montage automatique au démarrage via <code>/etc/fstab</code> (UUID), installation de Docker et Docker Compose.</p>
+      <h3>Service</h3>
+      <p>Application Python conteneurisée, exposée sur le port 8081, avec une tâche planifiée qui régénère la page de synthèse tous les jours à 6 h. Hébergée à côté d'une instance Nextcloud (stockage personnel) déployée sur le même Pi.</p>
+
+      <div class="errors">
+        <div class="errors-head">Erreurs rencontrées et corrections</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Disque USB instable pendant le formatage</dt>
+            <dd>Diagnostic via les journaux système : plantage du contrôleur USB (<code>xhci_hcd</code>) dû à une alimentation insuffisante du port du Pi. Correction : hub USB alimenté. Le formatage et le montage ont ensuite réussi.</dd>
+            <dt>Choix entre script manuel, tableau de bord et service persistant</dt>
+            <dd>Trois options comparées. Le service Docker persistant a été retenu pour la disponibilité continue et la reproductibilité du déploiement.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Résultat</h2>
+      <p>Service déployé et fonctionnel sur <code>homelab.local:8081</code>, régénération quotidienne vérifiée. Il alimente la page <a href="../veille.html">Veille technologique</a> de ce portfolio.</p>
+
+      <h2>Compétences mobilisées (bloc 1)</h2>
+      <ul>
+        <li><span class="comp-id">C1.1</span> Gérer le patrimoine informatique — continuité de service, stockage, sauvegarde.</li>
+        <li><span class="comp-id">C1.2</span> Répondre aux incidents — diagnostic matériel (alimentation USB).</li>
+        <li><span class="comp-id">C1.5</span> Mettre à disposition un service — déploiement conteneurisé.</li>
+        <li><span class="comp-id">C1.6</span> Organiser son développement professionnel — outils et stratégie de veille.</li>
+      </ul>
+
+      <h2>Preuves</h2>
+      <ul class="proofs">
+        <li>Capture de la page de synthèse générée <span class="todo">[à ajouter]</span></li>
+        <li>Fichier <code>docker-compose.yml</code> et planification <span class="todo">[extrait à ajouter, sans secret]</span></li>
+        <li>Extrait de journal du diagnostic USB <span class="todo">[à ajouter]</span></li>
+      </ul>
+
+      <h2>Bilan</h2>
+      <p>Un petit projet, mais complet : matériel, système, conteneurs, planification, et un vrai diagnostic de panne. C'est aussi l'outil que j'utilise réellement chaque jour pour ma veille.</p>
+
+      <p><a href="../realisations.html">← Toutes les réalisations</a></p>

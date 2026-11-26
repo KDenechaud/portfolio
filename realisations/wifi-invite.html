@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi invité pour restaurants — Kilian Denechaud</title>
+<meta name="description" content="Fiche réalisation E5 — projet de groupe BTS SIO : Wi-Fi invité isolé et portail captif pour restaurants, pilote dans une crêperie rennaise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="topbar"><button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div>
+    <a class="brand" href="../index.html">
+      <span class="brand-name"><span class="brand-mark"></span>Kilian Denechaud</span>
+      <span class="brand-sub">BTS SIO SLAM · Portfolio E5</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../parcours.html">Parcours</a>
+      <a href="../realisations.html" class="active">Réalisations</a>
+      <a href="../competences.html">Compétences</a>
+      <a href="../veille.html">Veille technologique</a>
+      <a href="../projet.html">Projet professionnel</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="sidebar-foot">
+      Alternant chez SCC France<br>
+      <a href="../mentions-legales.html">Mentions légales</a>
+    </div>
+  </aside>
+  <main class="main" id="content">
+    <div class="page">
+<span class="eyebrow">Projet de groupe</span>
+      <h1>Wi-Fi invité et portail captif pour restaurants</h1>
+      <p class="lead">Un réseau clients isolé avec portail d'accueil, conçu à quatre étudiants (SLAM et SISR), avec un restaurant pilote à Rennes.</p>
+
+      <dl class="meta">
+        <div><dt>Contexte</dt><dd>Projet de groupe BTS SIO, 4 étudiants</dd></div>
+        <div><dt>Période</dt><dd>Depuis octobre 2026 (en cours)</dd></div>
+        <div><dt>Mon rôle</dt><dd>Portail captif (<code>portal/</code>) et coordination</dd></div>
+        <div><dt>Pilote</dt><dd>Crêperie indépendante à Rennes, 60 couverts en salle, 50 en terrasse</dd></div>
+      </dl>
+
+      <h2>Contexte</h2>
+      <p>Les restaurants qui ouvrent leur Wi-Fi aux clients exposent souvent leur réseau interne (caisse, imprimantes) et ne conservent pas les journaux exigés par la réglementation. Nous avons voulu proposer une solution simple et peu coûteuse, et la tester en conditions réelles.</p>
+
+      <h2>Besoin</h2>
+      <ul>
+        <li>Isoler les clients du réseau interne du restaurant.</li>
+        <li>Afficher un portail d'accueil avant l'accès, à terme multilingue (clientèle touristique).</li>
+        <li>Conserver les journaux de connexion légaux.</li>
+        <li>Rester déployable par une petite équipe, avec un matériel abordable.</li>
+      </ul>
+
+      <h2>Démarche et organisation</h2>
+      <p>Répartition par compétence : deux camarades SISR sur le serveur et la passerelle réseau, une camarade sur la chaîne des journaux légaux et l'exploitation, et moi sur le portail et la coordination. Dépôt GitHub public dans une organisation dédiée, branche principale protégée (revue par relecture et une approbation obligatoire avant fusion). Visite technique du restaurant pilote en novembre 2026 pour relever l'existant.</p>
+
+      <div class="errors">
+        <div class="errors-head">Erreurs rencontrées et corrections</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Pas de lancement formel du projet</dt>
+            <dd>Les camarades invités sur le dépôt n'y étaient pas encore actifs plusieurs jours après. Correction : <span class="todo">[À COMPLÉTER : ce qui a été mis en place — point hebdomadaire, tâches assignées]</span></dd>
+            <dt>Périmètre trop large pour une première version</dt>
+            <dd>Les traductions anglais/espagnol/italien ont été reportées après la v1 pour livrer d'abord un portail fonctionnel en français.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Résultat</h2>
+      <p><span class="todo">[À COMPLÉTER : état d'avancement au moment du dépôt, résultat de la visite technique]</span></p>
+
+      <h2>Compétences mobilisées (bloc 1)</h2>
+      <ul>
+        <li><span class="comp-id">C1.1</span> Gérer le patrimoine informatique — règles d'utilisation, journaux, respect du cadre réglementaire.</li>
+        <li><span class="comp-id">C1.3</span> Développer la présence en ligne — portail d'accueil, image de l'organisation.</li>
+        <li><span class="comp-id">C1.4</span> Travailler en mode projet — organisation d'équipe, dépôt partagé, planification.</li>
+      </ul>
+
+      <h2>Preuves</h2>
+      <ul class="proofs">
+        <li>Dépôt GitHub de l'organisation <span class="todo">[lien à ajouter]</span></li>
+        <li>Compte rendu de la visite technique <span class="todo">[PDF à déposer]</span></li>
+        <li>Schéma réseau cible <span class="todo">[à ajouter]</span></li>
+      </ul>
+
+      <h2>Bilan</h2>
+      <p>Mon premier projet en équipe sur GitHub avec un vrai client. La partie technique est partagée ; la coordination, elle, repose sur des règles explicites dès le départ, ce que j'ai appris en les mettant en place tard.</p>
+
+      <p><a href="../realisations.html">← Toutes les réalisations</a></p>
+      <footer class="footer">© 2026 Kilian Denechaud · Portfolio réalisé en HTML/CSS, hébergé sur GitHub Pages.</footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
