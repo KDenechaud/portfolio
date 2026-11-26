@@ -1,0 +1,54 @@
+title: NeoDesk V1 — Construire et exploiter
+description: Synthèse de la mission NeoDesk V1 : construire un système d'information complet en cinq jours, le casser et prouver qu'on sait le remettre debout.
+---
+      <span class="eyebrow">NeoDesk · Version 1 · Septembre 2026</span>
+      <h1>Construire et exploiter</h1>
+      <p class="lead">Cinq jours pour monter un petit système d'information, le rendre utilisable, le casser, et prouver que je sais le remettre debout.</p>
+
+      <dl class="meta">
+        <div><dt>Durée</dt><dd>35 heures, du lundi au vendredi</dd></div>
+        <div><dt>Mon rôle</dt><dd>Développeur, administrateur et premier exploitant</dd></div>
+        <div><dt>Évaluation</dt><dd>100 points, dont 55 sur le raisonnement</dd></div>
+        <div><dt>Résultat</dt><dd>Pile complète livrée et restaurée depuis un clone propre</dd></div>
+      </dl>
+
+      <h2>L'objectif</h2>
+      <p>Un portail de gestion de parc informatique et de suivi des incidents : deux écrans, deux tables, cinq parcours utilisateur. Le périmètre est volontairement petit : ce qui est noté, c'est la qualité du raisonnement, pas la quantité de fonctionnalités.</p>
+
+      <h2>Les quatre résultats attendus</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Accessible et protégé</strong> : portail joignable en HTTPS avec certificat valide et authentification, aucun accès anonyme.</li>
+          <li><strong>Déployé proprement</strong> : application Flask, proxy Nginx, base PostgreSQL, trois conteneurs Docker sur une VM Linux, versions figées.</li>
+          <li><strong>Récupérable</strong> : données persistantes, sauvegarde conservée hors de la VM, restauration réellement effectuée et chronométrée.</li>
+          <li><strong>Transmissible</strong> : un dépôt propre, une procédure qu'un collègue pourrait suivre, une explication claire des flux.</li>
+        </ul>
+      </div>
+
+      <h2>La semaine, jour par jour</h2>
+      <ol class="timeline">
+        <li><time>Lundi</time><h3>Serveur</h3><p>Installer et comprendre un serveur Linux. Accès SSH par clé, première page HTTP servie depuis la VM.</p></li>
+        <li><time>Mardi</time><h3>Données</h3><p>Développer l'application et enregistrer des données : un incident créé reste présent après redémarrage.</p></li>
+        <li><time>Mercredi</time><h3>Déploiement</h3><p>Conteneuriser les trois services et migrer les données sans perte.</p></li>
+        <li><time>Jeudi</time><h3>Protection</h3><p>HTTPS sans alerte, mot de passe, export de la sauvegarde hors VM, restauration chronométrée.</p></li>
+        <li class="now"><time>Vendredi</time><h3>Reprise</h3><p>Remonter une deuxième pile depuis zéro, puis soutenance : suivre le chemin complet d'une création d'incident et annoncer le résultat d'un test avant de le lancer.</p></li>
+      </ol>
+
+      <h2>Ce que j'ai dû montrer, pas affirmer</h2>
+      <p>Six cas d'erreur à démontrer devant témoin : titre vide, titre fait d'espaces, équipement inexistant, statut inventé, nom d'équipement déjà pris, apostrophe dans un titre. Pour chacun, un refus avec un message lisible et aucune trace technique affichée au navigateur, car une pile d'appels ou une erreur SQL brute renseigne gratuitement quelqu'un qui cherche à attaquer.</p>
+
+      <div class="errors">
+        <div class="errors-head">Ce que j'ai appris</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Une démonstration qui marche une fois n'est pas un résultat</dt>
+            <dd>Ce qui compte, c'est de savoir pourquoi elle fonctionne et ce qui la ferait tomber. Chaque journée se termine par dix minutes de démonstration en direct, et une panne expliquée vaut mieux qu'une panne cachée.</dd>
+            <dt>Des données fictives, vraiment fictives</dt>
+            <dd>Pas de vrais noms, pas de vrais numéros de série : un dépôt sera lu, et un jeu de données réaliste finit par ressembler à une fuite.</dd>
+            <dt>Le rythme se tient</dt>
+            <dd>Le retard se signale le soir, il ne se rattrape pas en accumulant des heures. La journée de vendredi est celle où l'on apprend le plus.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <p><a href="../neodesk.html">← Fiche NeoDesk</a> · <a href="v2.html">V2 : sécuriser et industrialiser →</a></p>

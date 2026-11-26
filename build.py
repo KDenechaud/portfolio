@@ -86,3 +86,6 @@ for src in sorted(PAGES_DIR.glob("*.html")):
     build(src, ROOT / src.name, "", src.name)
 for src in sorted((PAGES_DIR / "realisations").glob("*.html")):
     build(src, ROOT / "realisations" / src.name, "../", "realisations.html")
+(ROOT / "realisations" / "neodesk").mkdir(exist_ok=True)
+for src in sorted((PAGES_DIR / "realisations" / "neodesk").glob("*.html")):
+    build(src, ROOT / "realisations" / "neodesk" / src.name, "../../", "realisations.html")

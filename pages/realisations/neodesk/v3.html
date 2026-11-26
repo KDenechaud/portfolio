@@ -1,0 +1,48 @@
+title: NeoDesk V3 — La version propre
+description: Synthèse de la mission NeoDesk V3 : 32 missions de correction issues de la revue V2, aucune fonctionnalité nouvelle, appropriation du code ligne par ligne.
+---
+      <span class="eyebrow">NeoDesk · Version 3 · Octobre — novembre 2026</span>
+      <h1>La version propre</h1>
+      <p class="lead">Aucune fonctionnalité nouvelle. Trente-deux missions tirées de la revue V2, à mener jusqu'au bout, et une règle : tout doit être explicable sans IA.</p>
+
+      <dl class="meta">
+        <div><dt>Semaine de mission</dt><dd>19 au 23 octobre 2026</dd></div>
+        <div><dt>Fin réelle</dt><dd>4 novembre 2026, 32 missions sur 32</dd></div>
+        <div><dt>Règle</dt><dd>Zéro dette avant la V4</dd></div>
+        <div><dt>Soutenance</dt><dd>23 octobre, puis fusion dans la branche principale</dd></div>
+      </dl>
+
+      <h2>Ce qui a été corrigé</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Architecture</strong> : découpage de <code>main.py</code> (341 lignes, sept responsabilités) en modules — routes, validation, accès aux données. Une fabrique <code>create_app(config)</code> qui lit la configuration au démarrage, plus à l'import.</li>
+          <li><strong>Validation</strong> : format imposé sur chaque champ libre (expressions régulières pour les identifiants techniques, listes fermées pour les valeurs connues), longueurs maximales dans le formulaire, dans Flask et en base.</li>
+          <li><strong>Secrets</strong> : un seul emplacement, lu depuis un fichier au démarrage, plus aucun secret en variable d'environnement visible.</li>
+          <li><strong>Droits</strong> : droits accordés explicitement dans chaque migration, plus de privilèges par défaut sur les tables futures.</li>
+          <li><strong>Tests</strong> : un test par cas de refus avec comptage des lignes avant et après, plus de dépendance à l'ordre d'exécution.</li>
+          <li><strong>Erreurs</strong> : seules les erreurs de base de données deviennent un 503 ; les autres remontent en 500 avec leur trace dans les journaux.</li>
+        </ul>
+      </div>
+
+      <div class="errors">
+        <div class="errors-head">Erreurs rencontrées et corrections</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Semaine vécue comme difficile : sentiment d'être noyé</dt>
+            <dd>J'avais sous-estimé la charge de relire chaque ligne pour pouvoir l'expliquer. La semaine de mission n'a pas suffi.</dd>
+            <dt>Ce que j'ai fait</dt>
+            <dd>Découpage en 32 missions suivies une par une, poursuite sur ma semaine de cours et mon temps libre, avec l'accord de mon maître d'apprentissage. Fin à 100 % avant d'ouvrir la V4, sans exception.</dd>
+            <dt>La leçon</dt>
+            <dd>Ne jamais enchaîner une version tant que la précédente a de la dette. C'est la règle que j'applique depuis, y compris sur mes projets personnels.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Ce que la V3 a changé dans ma façon de travailler</h2>
+      <ul>
+        <li>Je tranche les décisions moi-même et j'argumente le pourquoi ; mon maître d'apprentissage corrige si besoin. C'est ce qui compte le plus pour lui.</li>
+        <li>Un quart d'heure sans IA au début de chaque mission, pour vérifier que je sais par où commencer seul.</li>
+        <li>Chaque push se termine par « CI verte », pas par « push envoyé ».</li>
+      </ul>
+
+      <p><a href="v2.html">← V2</a> · <a href="../neodesk.html">Fiche NeoDesk</a> · <a href="v4.html">V4 : deux de tout →</a></p>

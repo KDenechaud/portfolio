@@ -1,0 +1,83 @@
+title: NeoDesk V4 — Deux de tout
+description: Synthèse de la mission NeoDesk V4, haute disponibilité : deux machines, une IP virtuelle, une base répliquée, sept pannes jouées et mesurées.
+---
+      <span class="eyebrow">NeoDesk · Version 4 · 9 — 13 novembre 2026</span>
+      <h1>Deux de tout</h1>
+      <p class="lead">Faire tourner chaque brique en plusieurs exemplaires, puis tout casser, chronomètre en main. Deux machines, une IP virtuelle, une base répliquée. Sept pannes jouées le vendredi matin, mesurées et documentées.</p>
+
+      <dl class="meta">
+        <div><dt>Game day</dt><dd>7 scénarios de panne, le 13 novembre</dd></div>
+        <div><dt>Nœud primaire éteint</dt><dd>RTO 5 min 09 s, dont 4 min 57 s de décision humaine</dd></div>
+        <div><dt>Données perdues</dt><dd>0 ligne (RPO 0, mesuré deux fois)</dd></div>
+        <div><dt>Restitution</dt><dd>13 novembre, point mentor</dd></div>
+      </dl>
+
+      <h2>Le problème de la V3</h2>
+      <p>Un proxy, une application, une base, sur une machine. Si l'application ou la base tombe, le site est arrêté. La sauvegarde protège les données, pas la continuité du service.</p>
+
+      <h2>L'architecture V4</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Deux nœuds</strong> (deux VM Ubuntu), <strong>une IP virtuelle</strong> portée par keepalived (VRRP) : nœud 1 maître, nœud 2 secours. Si le nœud 1 tombe, la VIP bascule en environ 4 secondes.</li>
+          <li><strong>Nginx</strong> en répartiteur devant <strong>trois exemplaires</strong> de l'application (Flask + Gunicorn) sur chaque nœud, avec contrôles de santé et relance du GET en échec, jamais du POST (pas d'incident en double).</li>
+          <li><strong>PostgreSQL 16</strong> : primaire sur le nœud 1, standby sur le nœud 2 en réplication en flux asynchrone. <strong>Promotion de la base : toujours un humain, jamais un script</strong> (choix assumé pour la V4).</li>
+          <li><strong>Pare-feu</strong> : le port de la base n'est ouvert qu'à l'autre nœud. Sauvegarde chaque nuit, copie hors des nœuds vérifiée par empreinte SHA-256, 14 jeux gardés.</li>
+          <li><strong>Déploiement</strong> : le même commit sur les deux nœuds, un exemplaire à la fois, sans coupure.</li>
+        </ul>
+      </div>
+
+      <h2>Sept pannes, sept mesures</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Panne provoquée</th><th>Résultat mesuré</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Un exemplaire de l'application tué</td><td>227 requêtes, 0 erreur</td><td>tenu</td></tr>
+          <tr><td>2</td><td>Mise à jour sous charge</td><td>16 requêtes, 0 erreur, 0 lente</td><td>tenu</td></tr>
+          <tr><td>3</td><td>Nginx arrêté sur le nœud 1</td><td>VIP sur le nœud 2 en 5 s, 2 requêtes refusées</td><td>tenu</td></tr>
+          <tr><td>4</td><td>Nœud 1 éteint (primaire)</td><td>RTO 5 min 09 s, RPO 0 (67 POST sur 67 retrouvés)</td><td>humain</td></tr>
+          <tr><td>5</td><td>Nœud 2 éteint (standby)</td><td>0 erreur, rattrapage en 10 ms</td><td>tenu</td></tr>
+          <tr><td>6</td><td>Réseau coupé entre les nœuds</td><td>Site arrêté 5 min 16 s, aucune promotion, 0 ligne divergente</td><td>limite</td></tr>
+          <tr><td>7</td><td>Suppression par erreur</td><td>Restauré depuis la sauvegarde, 406 lignes de test perdues</td><td>sauvegarde</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Pour chaque scénario : attendu écrit avant, prévision, mesure, écart, ce que je change. Mon attendu écrit a été plus souvent juste que mes prévisions sous pression : je pense mieux avant la panne que pendant, donc je prépare le raisonnement à l'avance.</p>
+
+      <h2>Mes choix, et ce qu'ils me coûtent</h2>
+      <ul>
+        <li><strong>Réplication asynchrone</strong> : une panne du standby ne bloque pas les écritures. Le prix : RPO 0 mesuré, pas garanti sur une coupure brutale.</li>
+        <li><strong>Promotion par un humain</strong> : aucune promotion à tort sur réseau coupé (scénario 6). Le prix : 4 min 57 s des 5 min 09 s de RTO sont humaines.</li>
+        <li><strong>Application sans état</strong> : jeton et cookie pris sur le nœud 1 acceptés par le nœud 2 après la bascule. Le prix : les trois exemplaires sont sur la même VM, c'est de la disponibilité, pas du débit.</li>
+      </ul>
+
+      <div class="errors">
+        <div class="errors-head">Ce que les pannes ont trouvé</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Trois bugs dans le runbook de bascule</dt>
+            <dd>Une phrase fausse (« kill relance le conteneur »), un horodatage de sauvegarde accepté sans contrôle (arrêté par le garde-fou « pas de OK, pas d'effacement »), une séquence de base non remise à jour après restauration (rattrapée par comparaison des identifiants maximaux).</dd>
+            <dt>Sept push sur une intégration continue rouge, sans la voir</dt>
+            <dd>Faux positif de l'outil de détection de secrets. Règle adoptée : un push n'est fini que quand la CI est lue.</dd>
+            <dt>Sept commandes tapées sur la mauvaise machine</dt>
+            <dd>Toutes en lecture seule ou refusées. Ce qui protège, ce n'est pas l'invite colorée, c'est le test du nom de machine dans chaque bloc de commandes.</dd>
+            <dt>Durcissement incomplet, vu en supprimant un compte de mesure</dt>
+            <dd>Fichier de mots de passe lisible par tous les comptes locaux du nœud, SSH par mot de passe accepté sur le nœud 1. Corrections planifiées pour la suite.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Ce que la V4 ne protège toujours pas</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Limite</th><th>Preuve</th><th>Ce qu'il faudrait</th></tr></thead>
+        <tbody>
+          <tr><td>Une seule machine physique porte les deux VM</td><td>Cause commune</td><td>Des machines et un site séparés</td></tr>
+          <tr><td>Promotion manuelle, sans astreinte</td><td>4 min 57 s de RTO humain</td><td>Trois nœuds et un outil à quorum (Patroni)</td></tr>
+          <tr><td>Coupure réseau = site arrêté</td><td>Scénario 6 : 5 min 16 s</td><td>Un troisième votant</td></tr>
+          <tr><td>Réplication en clair</td><td>Flux non chiffré entre les nœuds</td><td>TLS sur la réplication</td></tr>
+          <tr><td>Pages trop lourdes</td><td>2 Mo par réponse, p95 à 3,32 s</td><td>Pagination (hors périmètre V4)</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p><a href="v3.html">← V3</a> · <a href="../neodesk.html">Fiche NeoDesk</a> · <a href="v5.html">V5 : répartir pour de vrai →</a></p>

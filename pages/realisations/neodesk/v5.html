@@ -1,0 +1,44 @@
+title: NeoDesk V5 — Répartir pour de vrai
+description: Synthèse de la mission NeoDesk V5 : HAProxy en couches 4 et 7, etcd et Patroni pour une base qui s'élit seule, journée de casse comparée à la V4.
+---
+      <span class="eyebrow">NeoDesk · Version 5 · 23 — 27 novembre 2026 · en cours</span>
+      <h1>Répartir pour de vrai</h1>
+      <p class="lead">La V4 bascule, mais c'est moi qui bascule la base, et c'est un utilisateur qui découvre un exemplaire mort. La V5 met une brique dont c'est le métier, et donne un arbitre à la base pour qu'elle s'élise seule. Objectif : plus personne à réveiller.</p>
+
+      <dl class="meta">
+        <div><dt>Statut</dt><dd>En cours, par matinées</dd></div>
+        <div><dt>Objectif chiffré</dt><dd>Primaire tué sous charge : écritures de retour en moins de 60 s, sans humain</dd></div>
+        <div><dt>Journée de casse</dt><dd>10 scénarios : les 7 de la V4 plus 3, comparés chiffre par chiffre</dd></div>
+        <div><dt>Hors périmètre</dt><dd>Kubernetes, Swarm, maillage de services, PgBouncer</dd></div>
+      </dl>
+
+      <h2>Ce qui change par rapport à la V4</h2>
+      <div class="card">
+        <ul>
+          <li><strong>HAProxy en couche 4</strong> devant les deux nœuds, tenu par l'IP virtuelle : tour de rôle entre les deux Nginx, contrôle actif, protocole PROXY pour conserver l'adresse du client dans les journaux.</li>
+          <li><strong>HAProxy en couche 7</strong> entre Nginx et les trois exemplaires : contrôles de santé HTTP, algorithme <code>leastconn</code>, file d'attente bornée, démarrage progressif, drainage avant arrêt, page de statistiques, journal à cinq durées.</li>
+          <li><strong>Règles de trafic</strong> : déploiement canari (10 % du trafic anonyme, un utilisateur pilote), limite de requêtes par utilisateur, page de maintenance.</li>
+          <li><strong>La base s'élit seule</strong> : un troisième nœud léger comme témoin, etcd à trois membres, Patroni sur PostgreSQL 16, HAProxy en couche 4 qui suit le primaire. Plus de promotion manuelle.</li>
+          <li><strong>Sauvegarde</strong> qui lit le secondaire du moment, pour ne pas charger le primaire.</li>
+        </ul>
+      </div>
+
+      <h2>La semaine</h2>
+      <ol class="timeline">
+        <li><time>Lundi</time><h3>Mesurer, puis un L4 devant les nœuds</h3><p>Mesures de référence V4, puis HAProxy L4 : arrêt du proxy d'un nœud, basculement en 4 s, 0 erreur côté utilisateur.</p></li>
+        <li><time>Mardi</time><h3>Le L7 : santé, file, drainage</h3><p>Un exemplaire mis en pause : sorti du pool en 4 s, 0 erreur. Déploiement avec drainage sous charge, un POST en vol : un seul incident créé.</p></li>
+        <li><time>Mercredi</time><h3>Les règles</h3><p>Canari visible par le pilote, pas par l'administrateur. Limite par utilisateur : 429, l'autre utilisateur n'est pas touché.</p></li>
+        <li><time>Jeudi</time><h3>La base s'élit seule</h3><p>Primaire tué sous charge : nouveau primaire en moins de 40 s, écritures de retour en moins de 60 s, ancien primaire revenu en réplica. Nœud isolé d'etcd : il se rétrograde seul.</p></li>
+        <li class="now"><time>Vendredi</time><h3>Casser, comparer</h3><p>Dix scénarios chronométrés, tableau V4/V5, cahier de bascule réécrit. Le scénario « nœud 1 éteint » est joué par mon maître d'apprentissage, sans prévenir, et je ne touche à rien.</p></li>
+      </ol>
+
+      <h2>Les pièges connus à l'avance</h2>
+      <ul>
+        <li>Avec le protocole PROXY, si la limite par utilisateur n'est pas désactivée pendant la transition, Nginx compte tout le monde sur l'adresse du HAProxy et la mesure est fausse.</li>
+        <li>Le jeudi est la journée la plus chargée : image Patroni et paquets etcd préparés dès le mercredi après-midi.</li>
+        <li>La production n'est pas touchée de la semaine ; tout se fait sur les nœuds de recette, avec restauration vérifiée le lundi matin avant tout.</li>
+      </ul>
+
+      <div class="callout"><strong>Résultats :</strong> <span class="todo">[À COMPLÉTER à la fin de la mission : tableau V4/V5, RTO mesuré sans humain]</span></div>
+
+      <p><a href="v4.html">← V4</a> · <a href="../neodesk.html">Fiche NeoDesk</a></p>

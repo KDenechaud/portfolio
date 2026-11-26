@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoDesk V2 — Sécuriser et industrialiser — Kilian Denechaud</title>
+<meta name="description" content="Synthèse de la mission NeoDesk V2 et de sa revue de projet : 71 points relevés, classés par thème et criticité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="topbar"><button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div>
+    <a class="brand" href="../../index.html">
+      <span class="brand-name"><span class="brand-mark"></span>Kilian Denechaud</span>
+      <span class="brand-sub">BTS SIO SLAM · Portfolio E5</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="../../index.html">Accueil</a>
+      <a href="../../parcours.html">Parcours</a>
+      <a href="../../realisations.html" class="active">Réalisations</a>
+      <a href="../../competences.html">Compétences</a>
+      <a href="../../veille.html">Veille technologique</a>
+      <a href="../../projet.html">Projet professionnel</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="sidebar-foot">
+      Alternant chez SCC France<br>
+      <a href="../../mentions-legales.html">Mentions légales</a>
+    </div>
+  </aside>
+  <main class="main" id="content">
+    <div class="page">
+<span class="eyebrow">NeoDesk · Version 2 · Octobre 2026</span>
+      <h1>Sécuriser et industrialiser</h1>
+      <p class="lead">Faire passer la V1 d'un prototype qui marche à une application qu'on peut maintenir : rôles séparés, secrets gérés, tests automatisés, intégration continue. Puis une revue de projet complète par mon maître d'apprentissage.</p>
+
+      <dl class="meta">
+        <div><dt>Restitution</dt><dd>9 octobre 2026, présentation + application</dd></div>
+        <div><dt>Revue</dt><dd>71 points relevés, aucun de criticité maximale</dd></div>
+        <div><dt>Tests</dt><dd>38 tests sur une vraie base PostgreSQL, lancés à chaque push</dd></div>
+        <div><dt>Restauration</dt><dd>24 secondes depuis un clone propre</dd></div>
+      </dl>
+
+      <h2>Ce qui a été construit</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Sécurité</strong> : rôles PostgreSQL séparés avec moindre privilège prouvé (DROP, DELETE, CREATE refusés au rôle applicatif), secrets Docker, cookies Secure/HttpOnly/SameSite, mots de passe générés et jamais tapés, SSH par clé uniquement.</li>
+          <li><strong>Qualité</strong> : 38 tests automatisés sur une base réelle, linter Ruff, intégration continue GitHub Actions.</li>
+          <li><strong>Réseau</strong> : deux réseaux Docker distincts, base sans port publié.</li>
+          <li><strong>Exploitation</strong> : pool de connexions (psycopg 3), scripts de sauvegarde et de migration avec essai à blanc et vérification des comptages.</li>
+          <li><strong>Produit</strong> : interface bilingue, mode clair/sombre, priorités, tableau de bord. Code entièrement en anglais.</li>
+          <li><strong>Livraison</strong> : deux variantes, comme demandé — autonome sans dépendance, et avec dépendances.</li>
+        </ul>
+      </div>
+
+      <h2>Un choix argumenté : Nginx ou Caddy</h2>
+      <p>Les deux ont été essayés. Nginx conservé, et la décision consignée dans une fiche de décision (<code>docs/decisions/</code>), ce que mon maître d'apprentissage a relevé comme « une pratique d'équipe senior ». <span class="todo">[À COMPLÉTER : les critères retenus]</span></p>
+
+      <h2>La revue de projet : ce qu'elle a dit</h2>
+      <p>Synthèse du relecteur : « le résultat est solide, bien au-dessus de ce qu'on attend d'un débutant. Le vrai sujet pour la V3, c'est d'être sûr que tu sais expliquer chaque ligne du dépôt. »</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Thème</th><th>Verdict en une phrase</th></tr></thead>
+        <tbody>
+          <tr><td>Architecture logicielle</td><td>Bon découpage en services, application monolithique à l'intérieur</td></tr>
+          <tr><td>Formulaires et validation</td><td>Le thème le plus faible : aucun des cinq champs libres n'a de format</td></tr>
+          <tr><td>Sécurité applicative</td><td>Attaques web bloquées (injection SQL et XSS vérifiées), secrets et droits mal gérés</td></tr>
+          <tr><td>Qualité du code et tests</td><td>Code propre, tests trop légers et fragiles</td></tr>
+          <tr><td>Docker</td><td>Durcissement solide, pas pensé pour durer</td></tr>
+          <tr><td>Stockage et reprise</td><td>Scripts excellents, RPO et RTO confondus</td></tr>
+          <tr><td>Documentation</td><td>Riche et honnête, mais trop longue et pas tenue à jour</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="errors">
+        <div class="errors-head">Les trois points de criticité 4 (et pourquoi)</div>
+        <div class="errors-body">
+          <dl>
+            <dt>Un début de mot de passe publié dans l'historique Git, jamais changé</dt>
+            <dd>Correction : rotation du secret, puis passage de gitleaks sur tout l'historique et en intégration continue.</dd>
+            <dt>Deux champs obligatoires du contrat enregistrables vides</dt>
+            <dd>Le navigateur, Flask et la base sont trois contrôles différents. Un champ bien protégé a les trois. Correction : champ obligatoire dans les trois couches.</dd>
+            <dt>L'assistant IA a eu deux fois les mains sur la « production » sans garde-fou</dt>
+            <dd>Correction : règles d'usage de l'IA écrites et appliquées, un quart d'heure sans IA au début de chaque mission.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Ce que j'ai appris</h2>
+      <ul>
+        <li><strong>Valider et paramétrer sont deux choses</strong> : une expression régulière impose un format, une requête paramétrée empêche qu'une saisie devienne du code. Il faut les deux.</li>
+        <li><strong>Un test qui passe « par chance »</strong> n'est pas un test : le montage des tests tenait à l'ordre d'exécution.</li>
+        <li><strong>RPO et RTO</strong> : la quantité de données perdues et la durée de la panne ne sont pas la même mesure.</li>
+      </ul>
+
+      <p><a href="v1.html">← V1</a> · <a href="../neodesk.html">Fiche NeoDesk</a> · <a href="v3.html">V3 : la version propre →</a></p>
+      <footer class="footer">© 2026 Kilian Denechaud · Portfolio réalisé en HTML/CSS, hébergé sur GitHub Pages.</footer>
+    </div>
+  </main>
+</div>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>
