@@ -61,9 +61,22 @@ TEMPLATE = """<!DOCTYPE html>
 """
 
 
+DIAGRAMS_DIR = PAGES_DIR / "_diagrams"
+
+
+def inject_diagrams(body: str) -> str:
+    """Remplace {{diagram:nom}} par le contenu de pages/_diagrams/nom.html"""
+    import re
+    def repl(m):
+        f = DIAGRAMS_DIR / f"{m.group(1)}.html"
+        return f.read_text(encoding="utf-8").strip() if f.exists() else m.group(0)
+    return re.sub(r"\{\{diagram:([a-z0-9-]+)\}\}", repl, body)
+
+
 def build(src: Path, out: Path, prefix: str, active: str):
     raw = src.read_text(encoding="utf-8")
     head, body = raw.split("\n---\n", 1)
+    body = inject_diagrams(body)
     meta = dict(line.split(":", 1) for line in head.strip().splitlines())
     nav = "\n".join(
         f'      <a href="{prefix}{href}"{" class=\"active\"" if href == active else ""}>{label}</a>'
@@ -82,7 +95,7 @@ def build(src: Path, out: Path, prefix: str, active: str):
     print("✓", out.relative_to(ROOT))
 
 
-for src in sorted(PAGES_DIR.glob("*.html")):
+for src in sorted(p for p in PAGES_DIR.glob("*.html")):
     build(src, ROOT / src.name, "", src.name)
 for src in sorted((PAGES_DIR / "realisations").glob("*.html")):
     build(src, ROOT / "realisations" / src.name, "../", "realisations.html")

@@ -16,6 +16,7 @@ description: Synthèse de la mission NeoDesk V4, haute disponibilité : deux mac
       <p>Un proxy, une application, une base, sur une machine. Si l'application ou la base tombe, le site est arrêté. La sauvegarde protège les données, pas la continuité du service.</p>
 
       <h2>L'architecture V4</h2>
+      {{diagram:neodesk-v4}}
       <div class="card">
         <ul>
           <li><strong>Deux nœuds</strong> (deux VM Ubuntu), <strong>une IP virtuelle</strong> portée par keepalived (VRRP) : nœud 1 maître, nœud 2 secours. Si le nœud 1 tombe, la VIP bascule en environ 4 secondes.</li>

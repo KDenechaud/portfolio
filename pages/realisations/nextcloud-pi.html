@@ -20,6 +20,7 @@ description: Fiche réalisation E5 — stockage privé conteneurisé sur Raspber
       </ul>
 
       <h2>Démarche</h2>
+      {{diagram:homelab}}
       <ol>
         <li><strong>Système</strong> : Raspberry Pi OS Lite installé en headless (sans écran), accès SSH par clé. Choix délibéré de ne pas activer l'outil de connexion simplifié du constructeur, pour apprendre le SSH classique. Mise à jour complète du système et redémarrage, connexion SSH confirmée.</li>
         <li><strong>Stockage</strong> : disque externe formaté en ext4, monté sur <code>/mnt/stockage</code>, montage automatique au démarrage déclaré dans <code>/etc/fstab</code> par UUID (et non par nom de périphérique, qui peut changer), testé avec <code>mount -a</code>.</li>

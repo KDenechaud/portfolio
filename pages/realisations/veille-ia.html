@@ -23,6 +23,7 @@ description: Fiche réalisation E5 — service de veille IA auto-hébergé sur R
       </ul>
 
       <h2>Démarche</h2>
+      {{diagram:homelab}}
       <h3>Préparation de la plateforme</h3>
       <p>Installation headless de Raspberry Pi OS Lite, accès SSH classique (choix délibéré de ne pas utiliser l'outil de connexion simplifié, pour apprendre SSH), mise à jour du système, formatage du disque externe en ext4 et montage automatique au démarrage via <code>/etc/fstab</code> (UUID), installation de Docker et Docker Compose.</p>
       <h3>Service</h3>
@@ -52,7 +53,7 @@ description: Fiche réalisation E5 — service de veille IA auto-hébergé sur R
 
       <h2>Preuves</h2>
       <ul class="proofs">
-        <li>Capture de la page de synthèse générée <span class="todo">[à ajouter]</span></li>
+        <li>Schéma du homelab ci-dessus.</li>
         <li>Fichier <code>docker-compose.yml</code> et planification <span class="todo">[extrait à ajouter, sans secret]</span></li>
         <li>Extrait de journal du diagnostic USB <span class="todo">[à ajouter]</span></li>
       </ul>

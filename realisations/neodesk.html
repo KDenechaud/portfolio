@@ -53,6 +53,104 @@
       <p>Disposer d'un système d'information complet, reproductible, sécurisé et exploitable : une application web, une base de données, un serveur web frontal, des sauvegardes testées, puis une continuité de service face aux pannes, et une documentation permettant à un tiers de redéployer l'ensemble.</p>
 
       <h2>Les cinq versions</h2>
+      <figure class="diagram">
+<svg viewBox="-30 0 920 525" role="img" aria-label="Architecture NeoDesk V4 : deux nœuds, une IP virtuelle, trois exemplaires d'application par nœud, PostgreSQL primaire et standby en réplication">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+    <marker id="ar-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker>
+    <marker id="ar-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7A7A"/></marker>
+  </defs>
+
+  <!-- utilisateurs -->
+  <rect x="340" y="12" width="180" height="40" rx="4" class="box"/>
+  <text x="430" y="30" text-anchor="middle" class="t-b">Utilisateurs</text>
+  <text x="430" y="44" text-anchor="middle" class="t-s">navigateur · supervision (1 req/s)</text>
+
+  <!-- VIP -->
+  <path d="M430 52 V78" class="ln" marker-end="url(#ar)"/>
+  <text x="440" y="70" class="t-mono">HTTPS :8443</text>
+  <rect x="300" y="80" width="260" height="44" rx="22" class="box-red"/>
+  <text x="430" y="99" text-anchor="middle" class="t-b">IP virtuelle (VIP)</text>
+  <text x="430" y="114" text-anchor="middle" class="t-s">portée par un seul nœud à la fois · keepalived (VRRP)</text>
+
+  <!-- flèches VIP -> nœuds -->
+  <path d="M370 124 L215 160" class="ln" marker-end="url(#ar)"/>
+  <text x="250" y="138" class="t-s">trafic normal</text>
+  <path d="M490 124 L645 160" class="ln-dash" marker-end="url(#ar-grey)"/>
+  <text x="560" y="138" class="t-s">si le nœud 1 tombe : ~4 s</text>
+
+  <!-- NŒUD 1 -->
+  <rect x="20" y="162" width="390" height="300" rx="6" class="zone"/>
+  <rect x="20" y="162" width="390" height="30" rx="6" class="box-dark"/>
+  <text x="34" y="182" class="t-w">nœud 1 · MAÎTRE</text>
+  <text x="396" y="182" text-anchor="end" class="t-w" style="font-weight:400;font-size:11px">VM Ubuntu · Docker Compose</text>
+
+  <rect x="36" y="204" width="358" height="40" rx="4" class="box"/>
+  <text x="215" y="221" text-anchor="middle" class="t-b">Nginx — proxy et répartiteur</text>
+  <text x="215" y="236" text-anchor="middle" class="t-s">TLS · auth · 3 exemplaires · relance le GET, jamais le POST</text>
+
+  <path d="M110 244 V266" class="ln" marker-end="url(#ar)"/>
+  <path d="M215 244 V266" class="ln" marker-end="url(#ar)"/>
+  <path d="M320 244 V266" class="ln" marker-end="url(#ar)"/>
+  <rect x="60" y="268" width="100" height="38" rx="4" class="box"/><text x="110" y="285" text-anchor="middle" class="t-b">app1</text><text x="110" y="299" text-anchor="middle" class="t-s">Flask · Gunicorn</text>
+  <rect x="165" y="268" width="100" height="38" rx="4" class="box"/><text x="215" y="285" text-anchor="middle" class="t-b">app2</text><text x="215" y="299" text-anchor="middle" class="t-s">Flask · Gunicorn</text>
+  <rect x="270" y="268" width="100" height="38" rx="4" class="box"/><text x="320" y="285" text-anchor="middle" class="t-b">app3</text><text x="320" y="299" text-anchor="middle" class="t-s">Flask · Gunicorn</text>
+
+  <path d="M110 306 V340 H215" class="ln"/>
+  <path d="M320 306 V340 H215" class="ln"/>
+  <path d="M215 306 V360" class="ln" marker-end="url(#ar)"/>
+  <rect x="60" y="362" width="310" height="46" rx="4" class="box-red"/>
+  <text x="215" y="381" text-anchor="middle" class="t-b">db1 · PostgreSQL 16 — PRIMAIRE</text>
+  <text x="215" y="397" text-anchor="middle" class="t-s">lit et écrit · 5432 ouvert au nœud 2 seulement</text>
+
+  <rect x="36" y="420" width="358" height="30" rx="4" class="box"/>
+  <text x="215" y="439" text-anchor="middle" class="t-s">pare-feu ufw · réseaux Docker : edge, web, data (interne), repl</text>
+
+  <!-- NŒUD 2 -->
+  <rect x="450" y="162" width="390" height="300" rx="6" class="zone"/>
+  <rect x="450" y="162" width="390" height="30" rx="6" class="box-dark"/>
+  <text x="464" y="182" class="t-w">nœud 2 · SECOURS</text>
+  <text x="826" y="182" text-anchor="end" class="t-w" style="font-weight:400;font-size:11px">VM Ubuntu · Docker Compose</text>
+
+  <rect x="466" y="204" width="358" height="40" rx="4" class="box"/>
+  <text x="645" y="221" text-anchor="middle" class="t-b">Nginx — même configuration</text>
+  <text x="645" y="236" text-anchor="middle" class="t-s">prêt à servir dès qu'il reçoit la VIP</text>
+
+  <path d="M540 244 V266" class="ln-dash" marker-end="url(#ar-grey)"/>
+  <path d="M645 244 V266" class="ln-dash" marker-end="url(#ar-grey)"/>
+  <path d="M750 244 V266" class="ln-dash" marker-end="url(#ar-grey)"/>
+  <rect x="490" y="268" width="100" height="38" rx="4" class="box"/><text x="540" y="285" text-anchor="middle" class="t-b">app1</text><text x="540" y="299" text-anchor="middle" class="t-s">Flask · Gunicorn</text>
+  <rect x="595" y="268" width="100" height="38" rx="4" class="box"/><text x="645" y="285" text-anchor="middle" class="t-b">app2</text><text x="645" y="299" text-anchor="middle" class="t-s">Flask · Gunicorn</text>
+  <rect x="700" y="268" width="100" height="38" rx="4" class="box"/><text x="750" y="285" text-anchor="middle" class="t-b">app3</text><text x="750" y="299" text-anchor="middle" class="t-s">Flask · Gunicorn</text>
+
+  <rect x="490" y="362" width="310" height="46" rx="4" class="box" style="stroke-dasharray:5 3"/>
+  <text x="645" y="381" text-anchor="middle" class="t-b">db2 · PostgreSQL 16 — STANDBY</text>
+  <text x="645" y="397" text-anchor="middle" class="t-s">lecture seule · promu par un humain, pas un script</text>
+
+  <rect x="466" y="420" width="358" height="30" rx="4" class="box"/>
+  <text x="645" y="439" text-anchor="middle" class="t-s">pare-feu ufw · réseaux Docker : edge, web, data (interne), repl</text>
+
+  <!-- apps du nœud 2 écrivent sur db1 -->
+  <path d="M645 306 V330 H430 V380 H372" class="ln-dash" marker-end="url(#ar-grey)"/>
+  <text x="440" y="326" class="t-s">les apps du nœud 2 écrivent sur db1</text>
+
+  <!-- réplication -->
+  <path d="M370 385 H488" class="ln-red" marker-end="url(#ar-red)"/>
+  <text x="430" y="378" text-anchor="middle" class="t-r">réplication WAL · asynchrone</text>
+
+  <!-- sauvegarde -->
+  <path d="M215 408 V478" class="ln" marker-end="url(#ar)"/>
+  <text x="226" y="470" class="t-s">pg_dump</text>
+  <rect x="20" y="480" width="390" height="32" rx="4" class="box"/>
+  <text x="215" y="500" text-anchor="middle" class="t-s">sauvegarde chaque nuit · copie hors des nœuds · SHA-256 · 14 jeux</text>
+
+  <!-- game day -->
+  <rect x="450" y="474" width="390" height="38" rx="4" class="box-red"/>
+  <text x="645" y="489" text-anchor="middle" class="t-b" style="font-size:12px">Mesuré au game day du 13/11</text>
+  <text x="645" y="504" text-anchor="middle" class="t-s">nœud 1 éteint : RTO 5 min 09 s, RPO 0 · VIP 5 s · réseau coupé = arrêt</text>
+</svg>
+<figcaption>Architecture NeoDesk V4. Lab sur deux VM Ubuntu avec Docker Compose. Schéma réalisé à partir de mon support de restitution du 13 novembre 2026.</figcaption>
+</figure>
       <p>Chaque version a sa page de synthèse : objectif, ce qui a été construit, chiffres mesurés, erreurs et corrections.</p>
 
       <a class="card-link" href="neodesk/v1.html"><div class="card">
@@ -109,7 +207,7 @@
       <h2>Preuves</h2>
       <ul class="proofs">
         <li>Les cinq pages de synthèse ci-dessus, rédigées à partir des carnets de mission, de la revue de projet et de mes supports de restitution.</li>
-        <li>Captures d'écran de l'application, de la page de statistiques HAProxy et d'un test de bascule <span class="todo">[à ajouter]</span></li>
+        <li>Schéma d'architecture V4 ci-dessus, et schéma V1 dans sa synthèse.</li>
         <li>Code et documentation complète consultables sur demande (dépôt privé).</li>
       </ul>
 

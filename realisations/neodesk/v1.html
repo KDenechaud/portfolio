@@ -47,6 +47,64 @@
       </dl>
 
       <h2>L'objectif</h2>
+      <figure class="diagram">
+<svg viewBox="-20 0 880 300" role="img" aria-label="Architecture NeoDesk V1 : un poste, une VM Ubuntu avec trois conteneurs Docker (proxy Nginx, application Flask, base PostgreSQL), un volume et une sauvegarde hors VM">
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+  </defs>
+
+  <!-- poste -->
+  <rect x="20" y="90" width="150" height="90" rx="6" class="box"/>
+  <text x="95" y="118" text-anchor="middle" class="t-b">Mon poste</text>
+  <text x="95" y="136" text-anchor="middle" class="t-s">navigateur · SSH</text>
+  <text x="95" y="152" text-anchor="middle" class="t-mono">https://neodesk.test</text>
+
+  <path d="M170 125 H228" class="ln" marker-end="url(#ar1)"/>
+  <text x="199" y="117" text-anchor="middle" class="t-mono">443 · 22</text>
+
+  <!-- VM -->
+  <rect x="230" y="30" width="610" height="230" rx="6" class="zone"/>
+  <rect x="230" y="30" width="610" height="30" rx="6" class="box-dark"/>
+  <text x="244" y="50" class="t-w">VM Ubuntu 24.04 · Docker Engine</text>
+  <text x="826" y="50" text-anchor="end" class="t-w" style="font-weight:400;font-size:11px">trois services, un réseau, versions figées</text>
+
+  <rect x="250" y="90" width="150" height="70" rx="4" class="box-red"/>
+  <text x="325" y="114" text-anchor="middle" class="t-b">proxy</text>
+  <text x="325" y="130" text-anchor="middle" class="t-s">Nginx · TLS · mot de passe</text>
+  <text x="325" y="146" text-anchor="middle" class="t-s">publie 80 et 443</text>
+
+  <path d="M400 125 H448" class="ln" marker-end="url(#ar1)"/>
+  <text x="424" y="117" text-anchor="middle" class="t-mono">8000</text>
+
+  <rect x="450" y="90" width="150" height="70" rx="4" class="box"/>
+  <text x="525" y="114" text-anchor="middle" class="t-b">app</text>
+  <text x="525" y="130" text-anchor="middle" class="t-s">Flask + Gunicorn</text>
+  <text x="525" y="146" text-anchor="middle" class="t-s">aucun port publié</text>
+
+  <path d="M600 125 H648" class="ln" marker-end="url(#ar1)"/>
+  <text x="624" y="117" text-anchor="middle" class="t-mono">5432</text>
+
+  <rect x="650" y="90" width="150" height="70" rx="4" class="box"/>
+  <text x="725" y="114" text-anchor="middle" class="t-b">db</text>
+  <text x="725" y="130" text-anchor="middle" class="t-s">PostgreSQL 16</text>
+  <text x="725" y="146" text-anchor="middle" class="t-s">aucun port publié</text>
+
+  <path d="M725 160 V196" class="ln" marker-end="url(#ar1)"/>
+  <rect x="650" y="198" width="150" height="40" rx="4" class="box"/>
+  <text x="725" y="215" text-anchor="middle" class="t-b" style="font-size:12px">volume db_data</text>
+  <text x="725" y="230" text-anchor="middle" class="t-s">données persistantes</text>
+
+  <rect x="250" y="198" width="200" height="40" rx="4" class="box"/>
+  <text x="350" y="215" text-anchor="middle" class="t-b" style="font-size:12px">sauvegarde · timer 02:00</text>
+  <text x="350" y="230" text-anchor="middle" class="t-s">export vers le poste, hors VM</text>
+  <path d="M650 218 H452" class="ln-dash" marker-end="url(#ar1)"/>
+
+  <!-- étiquettes du bas -->
+  <text x="95" y="230" text-anchor="middle" class="t-r">Construire · Diagnostiquer · Restaurer</text>
+  <text x="95" y="248" text-anchor="middle" class="t-s">5 jours · 35 h · 100 points</text>
+</svg>
+<figcaption>Architecture NeoDesk V1. Une VM, trois conteneurs, un volume, une sauvegarde exportée hors de la VM. Point de départ de la progression vers la V4.</figcaption>
+</figure>
       <p>Un portail de gestion de parc informatique et de suivi des incidents : deux écrans, deux tables, cinq parcours utilisateur. Le périmètre est volontairement petit : ce qui est noté, c'est la qualité du raisonnement, pas la quantité de fonctionnalités.</p>
 
       <h2>Les quatre résultats attendus</h2>

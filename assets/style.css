@@ -166,3 +166,22 @@ tbody tr:nth-child(even) { background: #FCFBF9; }
   .page { max-width: none; padding: 0; }
   a { color: var(--ink); }
 }
+
+/* ---------- schémas d'architecture (SVG inline) ---------- */
+.diagram { margin: 1.5rem 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+.diagram svg { width: 100%; height: auto; display: block; font-family: var(--font-body); }
+.diagram figcaption { font-size: .85rem; color: var(--ink-muted); margin-top: .6rem; }
+.diagram .box { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.diagram .box-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.5; }
+.diagram .box-dark { fill: var(--black); stroke: var(--black); }
+.diagram .zone { fill: #F4F1EC; stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 3; }
+.diagram .zone-red { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.diagram .t { font-size: 13px; fill: var(--ink); }
+.diagram .t-b { font-size: 13px; font-weight: 600; fill: var(--black); }
+.diagram .t-s { font-size: 11px; fill: var(--ink-muted); }
+.diagram .t-w { font-size: 13px; font-weight: 600; fill: #fff; }
+.diagram .t-r { font-size: 11px; font-weight: 600; fill: var(--red); }
+.diagram .t-mono { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-soft); }
+.diagram .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.diagram .ln-red { stroke: var(--red); stroke-width: 1.5; fill: none; }
+.diagram .ln-dash { stroke: var(--ink-muted); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
