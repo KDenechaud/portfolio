@@ -1,0 +1,64 @@
+<figure class="diagram">
+<svg viewBox="0 0 1000 440" role="img" aria-label="Déploiement de la migration WordPress : le poste local avec WampServer et FileZilla, le serveur distant avec le serveur web et MySQL, et trois flux : fichiers en FTPS, données par export et import SQL, consultation en HTTP par les visiteurs">
+  <defs>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+    <marker id="apr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker>
+  </defs>
+
+  <!-- poste local -->
+  <rect x="20" y="30" width="400" height="300" rx="8" class="zone"/>
+  <rect x="20" y="30" width="400" height="42" rx="8" class="box-dark"/>
+  <text x="40" y="58" class="t-w">Poste local — WampServer</text>
+
+  <rect x="45" y="95" width="350" height="64" rx="6" class="box"/>
+  <text x="220" y="122" text-anchor="middle" class="t-b">Apache 2.4 + PHP 8.3</text>
+  <text x="220" y="145" text-anchor="middle" class="t-s">site dans C:\wamp64\www</text>
+
+  <path d="M220 159 V188" class="ln" marker-end="url(#ap)"/>
+  <rect x="45" y="190" width="350" height="64" rx="6" class="box"/>
+  <text x="220" y="217" text-anchor="middle" class="t-b">MySQL 8.4 — base locale</text>
+  <text x="220" y="240" text-anchor="middle" class="t-s">12 tables préfixées</text>
+
+  <rect x="45" y="270" width="350" height="46" rx="6" class="box-red"/>
+  <text x="220" y="299" text-anchor="middle" class="t-b" style="font-size:17px">FileZilla — client FTPS</text>
+
+  <!-- serveur distant -->
+  <rect x="580" y="30" width="400" height="300" rx="8" class="zone-red"/>
+  <rect x="580" y="30" width="400" height="42" rx="8" class="box-dark"/>
+  <text x="600" y="58" class="t-w">Serveur distant — hébergeur</text>
+
+  <rect x="605" y="95" width="350" height="64" rx="6" class="box"/>
+  <text x="780" y="122" text-anchor="middle" class="t-b">Serveur web + PHP</text>
+  <text x="780" y="145" text-anchor="middle" class="t-s">fichiers dans /htdocs</text>
+
+  <path d="M780 159 V188" class="ln" marker-end="url(#ap)"/>
+  <rect x="605" y="190" width="350" height="64" rx="6" class="box"/>
+  <text x="780" y="217" text-anchor="middle" class="t-b">MySQL — base distante</text>
+  <text x="780" y="240" text-anchor="middle" class="t-s">mêmes 12 tables, même préfixe</text>
+
+  <!-- flux 1 : fichiers -->
+  <path d="M395 293 H440 V127 H603" class="ln-red" marker-end="url(#apr)"/>
+  <rect x="420" y="98" width="160" height="46" rx="4" fill="#FBE9EC"/>
+  <text x="500" y="117" text-anchor="middle" class="t-r">1 · fichiers</text>
+  <text x="500" y="136" text-anchor="middle" class="t-s">FTPS, TLS 1.3</text>
+
+  <!-- flux 2 : données -->
+  <path d="M395 222 H603" class="ln" marker-end="url(#ap)"/>
+  <rect x="420" y="194" width="160" height="46" rx="4" fill="#F4F1EC"/>
+  <text x="500" y="213" text-anchor="middle" class="t-b" style="font-size:16px">2 · données</text>
+  <text x="500" y="232" text-anchor="middle" class="t-s">export / import SQL</text>
+
+  <!-- flux 3 : visiteurs -->
+  <rect x="605" y="370" width="350" height="56" rx="6" class="box"/>
+  <text x="780" y="394" text-anchor="middle" class="t-b" style="font-size:17px">Visiteurs — navigateur</text>
+  <text x="780" y="416" text-anchor="middle" class="t-s">adresse publique du site</text>
+  <path d="M780 368 V332" class="ln" marker-end="url(#ap)"/>
+  <text x="800" y="356" class="t-s">3 · HTTP (HTTPS en attente)</text>
+
+  <!-- config -->
+  <rect x="45" y="370" width="350" height="56" rx="6" class="box"/>
+  <text x="220" y="394" text-anchor="middle" class="t-b" style="font-size:17px">wp-config.php adapté</text>
+  <text x="220" y="416" text-anchor="middle" class="t-s">base, utilisateur, hôte MySQL distant</text>
+</svg>
+<figcaption>Déploiement de la migration : trois flux entre le poste local et le serveur distant. Les fichiers partent en FTPS, les données par export puis import SQL, et les visiteurs consultent le site en HTTP en attendant le certificat. Le fichier de configuration est adapté avant l'envoi.</figcaption>
+</figure>

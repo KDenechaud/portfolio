@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migration WordPress — Kilian Denechaud</title>
+<meta name="description" content="Fiche réalisation E5 — migration d'un site WordPress d'un serveur local WampServer vers un hébergement distant : sauvegarde, export SQL, transfert FTPS, adaptation de la configuration, recette et diagnostic d'incidents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="topbar"><button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button></div>
+    <a class="brand" href="../index.html">
+      <span class="brand-name"><span class="brand-mark"></span>Kilian Denechaud</span>
+      <span class="brand-sub">BTS SIO SLAM · Portfolio E5</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../parcours.html">Parcours</a>
+      <a href="../realisations.html" class="active">Réalisations</a>
+      <a href="../competences.html">Compétences</a>
+      <a href="../veille.html">Veille technologique</a>
+      <a href="../projet.html">Projet professionnel</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="sidebar-foot">
+      Alternant chez SCC France<br>
+      <a href="../mentions-legales.html">Mentions légales</a>
+    </div>
+  </aside>
+  <main class="main" id="content">
+    <div class="page">
+<span class="eyebrow">Réalisation en formation · Bloc 1 · SMDSI</span>
+      <h1>Migration d'un site WordPress vers un hébergement distant</h1>
+      <p class="lead">Transférer un site complet, fichiers et base de données, d'un serveur local vers Internet, adapter sa configuration, puis prouver par une recette que le site distant fonctionne comme le site local.</p>
+
+      <dl class="meta">
+        <div><dt>Cadre</dt><dd>BTS SIO 1<sup>re</sup> année, MyDigitalSchool Rennes</dd></div>
+        <div><dt>Période</dt><dd>Octobre à novembre 2026</dd></div>
+        <div><dt>Rôle</dt><dd>Installation, construction du site, migration, recette, documentation</dd></div>
+        <div><dt>Outils</dt><dd>WampServer, phpMyAdmin, WordPress, FileZilla (FTPS), hébergement mutualisé</dd></div>
+      </dl>
+
+      <h2>Contexte</h2>
+      <p>L'entreprise fictive MDS Conseils veut mettre en ligne son site vitrine. Le site est d'abord construit et validé sur un serveur local (Apache, PHP, MySQL via WampServer), puis doit être publié à l'identique sur un hébergement distant. Toutes les données du site sont fictives.</p>
+
+      <h2>Besoin</h2>
+      <ul>
+        <li>Un site de 4 pages, 2 articles, 3 médias, 2 comptes (administrateur et éditeur), construit localement.</li>
+        <li>Le même site accessible sur une adresse publique, sans perte de contenu ni lien cassé.</li>
+        <li>Une documentation permettant de refaire la migration et de diagnostiquer les erreurs.</li>
+      </ul>
+
+      <h2>Démarche</h2>
+      <h3>Un site WordPress, c'est deux choses à migrer</h3>
+      <p>Les fichiers (code, thème, images) et la base de données (textes, comptes, réglages). Copier le dossier sans la base donne un site vide ; exporter la base sans les fichiers donne des images manquantes. La base ne contient que la référence de l'image, pas l'image.</p>
+
+      <figure class="diagram">
+<svg viewBox="0 0 1000 440" role="img" aria-label="Déploiement de la migration WordPress : le poste local avec WampServer et FileZilla, le serveur distant avec le serveur web et MySQL, et trois flux : fichiers en FTPS, données par export et import SQL, consultation en HTTP par les visiteurs">
+  <defs>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+    <marker id="apr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker>
+  </defs>
+
+  <!-- poste local -->
+  <rect x="20" y="30" width="400" height="300" rx="8" class="zone"/>
+  <rect x="20" y="30" width="400" height="42" rx="8" class="box-dark"/>
+  <text x="40" y="58" class="t-w">Poste local — WampServer</text>
+
+  <rect x="45" y="95" width="350" height="64" rx="6" class="box"/>
+  <text x="220" y="122" text-anchor="middle" class="t-b">Apache 2.4 + PHP 8.3</text>
+  <text x="220" y="145" text-anchor="middle" class="t-s">site dans C:\wamp64\www</text>
+
+  <path d="M220 159 V188" class="ln" marker-end="url(#ap)"/>
+  <rect x="45" y="190" width="350" height="64" rx="6" class="box"/>
+  <text x="220" y="217" text-anchor="middle" class="t-b">MySQL 8.4 — base locale</text>
+  <text x="220" y="240" text-anchor="middle" class="t-s">12 tables préfixées</text>
+
+  <rect x="45" y="270" width="350" height="46" rx="6" class="box-red"/>
+  <text x="220" y="299" text-anchor="middle" class="t-b" style="font-size:17px">FileZilla — client FTPS</text>
+
+  <!-- serveur distant -->
+  <rect x="580" y="30" width="400" height="300" rx="8" class="zone-red"/>
+  <rect x="580" y="30" width="400" height="42" rx="8" class="box-dark"/>
+  <text x="600" y="58" class="t-w">Serveur distant — hébergeur</text>
+
+  <rect x="605" y="95" width="350" height="64" rx="6" class="box"/>
+  <text x="780" y="122" text-anchor="middle" class="t-b">Serveur web + PHP</text>
+  <text x="780" y="145" text-anchor="middle" class="t-s">fichiers dans /htdocs</text>
+
+  <path d="M780 159 V188" class="ln" marker-end="url(#ap)"/>
+  <rect x="605" y="190" width="350" height="64" rx="6" class="box"/>
+  <text x="780" y="217" text-anchor="middle" class="t-b">MySQL — base distante</text>
+  <text x="780" y="240" text-anchor="middle" class="t-s">mêmes 12 tables, même préfixe</text>
+
+  <!-- flux 1 : fichiers -->
+  <path d="M395 293 H440 V127 H603" class="ln-red" marker-end="url(#apr)"/>
+  <rect x="420" y="98" width="160" height="46" rx="4" fill="#FBE9EC"/>
+  <text x="500" y="117" text-anchor="middle" class="t-r">1 · fichiers</text>
+  <text x="500" y="136" text-anchor="middle" class="t-s">FTPS, TLS 1.3</text>
+
+  <!-- flux 2 : données -->
+  <path d="M395 222 H603" class="ln" marker-end="url(#ap)"/>
+  <rect x="420" y="194" width="160" height="46" rx="4" fill="#F4F1EC"/>
+  <text x="500" y="213" text-anchor="middle" class="t-b" style="font-size:16px">2 · données</text>
+  <text x="500" y="232" text-anchor="middle" class="t-s">export / import SQL</text>
+
+  <!-- flux 3 : visiteurs -->
+  <rect x="605" y="370" width="350" height="56" rx="6" class="box"/>
+  <text x="780" y="394" text-anchor="middle" class="t-b" style="font-size:17px">Visiteurs — navigateur</text>
+  <text x="780" y="416" text-anchor="middle" class="t-s">adresse publique du site</text>
+  <path d="M780 368 V332" class="ln" marker-end="url(#ap)"/>
+  <text x="800" y="356" class="t-s">3 · HTTP (HTTPS en attente)</text>
+
+  <!-- config -->
+  <rect x="45" y="370" width="350" height="56" rx="6" class="box"/>
+  <text x="220" y="394" text-anchor="middle" class="t-b" style="font-size:17px">wp-config.php adapté</text>
+  <text x="220" y="416" text-anchor="middle" class="t-s">base, utilisateur, hôte MySQL distant</text>
+</svg>
+<figcaption>Déploiement de la migration : trois flux entre le poste local et le serveur distant. Les fichiers partent en FTPS, les données par export puis import SQL, et les visiteurs consultent le site en HTTP en attendant le certificat. Le fichier de configuration est adapté avant l'envoi.</figcaption>
+</figure>
+
+      <h3>Les dix étapes</h3>
+      <ol>
+        <li><strong>Sauvegarder les fichiers</strong> hors du dossier web, en deux copies : une intacte, une destinée au serveur.</li>
+        <li><strong>Exporter la base</strong> locale en SQL via phpMyAdmin (1,26 Mo).</li>
+        <li><strong>Créer la base distante</strong> chez l'hébergeur et relever les informations de connexion. Mot de passe conservé à part, hors de toute documentation.</li>
+        <li><strong>Importer les tables</strong> : les 12 tables préfixées apparaissent sur le serveur distant.</li>
+        <li><strong>Adapter <code>wp-config.php</code></strong> : nom de base, utilisateur, mot de passe, hôte MySQL de l'hébergeur. Piège évité : l'hôte n'est pas <code>localhost</code> sur un hébergement distant.</li>
+        <li><strong>Transférer les fichiers en FTPS</strong> avec FileZilla, dans le bon répertoire, certificat du serveur vérifié.</li>
+        <li><strong>Modifier <code>siteurl</code> et <code>home</code></strong> en base, par une requête ciblée (<code>WHERE</code>) et non une recherche-remplacement globale, qui peut casser des données sérialisées.</li>
+        <li><strong>Rechercher les autres anciennes adresses</strong> : 5 contenus trouvés, tous non publiés ou hors menu, sans impact.</li>
+        <li><strong>Réenregistrer les permaliens</strong> depuis le back-office distant.</li>
+        <li><strong>Recette</strong> contre la fiche de référence relevée avant migration.</li>
+      </ol>
+
+      <h3>Un choix argumenté : FTPS obligatoire, pas « si disponible »</h3>
+      <p>L'option « FTP sur TLS si disponible » se replie en FTP en clair si le serveur ne propose pas TLS, et l'identifiant circule alors sans chiffrement. Le réglage a été passé en « FTP explicite sur TLS » strict, qui refuse toute connexion en clair. Certificat du serveur vérifié à la première connexion (TLS 1.3).</p>
+
+      <h2>Résultat : la recette</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Contrôle</th><th>Attendu</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td>Adresse publique</td><td>Accueil disponible</td><td>OK</td></tr>
+          <tr><td>Navigation</td><td>4 pages accessibles depuis le menu</td><td>OK</td></tr>
+          <tr><td>Articles</td><td>2 articles présents</td><td>OK</td></tr>
+          <tr><td>Médias</td><td>Logo et 2 images visibles</td><td>OK</td></tr>
+          <tr><td>Comptes</td><td>Administrateur et éditeur fonctionnels, droits cohérents</td><td>OK</td></tr>
+          <tr><td>Base</td><td>12 tables et données retrouvées</td><td>OK</td></tr>
+          <tr><td>Édition</td><td>Page modifiable sur le distant</td><td>OK</td></tr>
+          <tr><td>Permaliens</td><td>Aucune erreur 404</td><td>OK</td></tr>
+          <tr><td>HTTPS</td><td>Certificat valide</td><td><strong>Non</strong> — certificat non délivré par l'hébergeur au moment de la recette</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="errors">
+        <div class="errors-head">Erreurs rencontrées et corrections</div>
+        <div class="errors-body">
+          <dl>
+            <dt>FileZilla : « 530 Login authentication failed »</dt>
+            <dd>Identifiant FTP mal saisi (une lettre à la place d'un chiffre, et un suffixe ajouté à tort). Correction : identifiant copié depuis le panneau de l'hébergeur au lieu d'être retapé. Leçon : un identifiant se copie, il ne se retape pas.</dd>
+            <dt>« No index file was found » après le transfert</dt>
+            <dd>Les fichiers avaient été téléversés à la racine du compte au lieu du dossier web. Correction : nouveau transfert d'une copie propre dans le bon répertoire. Règle adoptée : vérifier le chemin distant affiché avant chaque envoi.</dd>
+            <dt>Dossier déplacé par un glisser-déposer accidentel dans l'arborescence distante</dt>
+            <dd>Copie abandonnée, nouvelle copie propre. Règle adoptée : uniquement « clic droit → Téléverser », jamais de glisser-déposer côté serveur.</dd>
+            <dt>2 fichiers manquants sur 3 891 transférés</dt>
+            <dd>Repérés dans l'onglet « Transferts échoués » de FileZilla, relancés depuis la file d'attente. Règle adoptée : contrôler cet onglet après tout transfert volumineux.</dd>
+            <dt>« 421 Timeout » et « The directory of this website is missing »</dt>
+            <dd>Session FTP inactive coupée par le serveur ; dossier web supprimé lors d'un nettoyage. Corrections : reconnexion immédiate, recréation du dossier depuis le panneau.</dd>
+            <dt>Site local : « Indisponibilité temporaire pour cause de maintenance »</dt>
+            <dd>Mise à jour automatique de WordPress interrompue, fichier <code>.maintenance</code> resté à la racine. Correction : suppression du fichier, qui ne contient que l'heure de début de la mise à jour.</dd>
+            <dt>Incident volontaire : nom de base incorrect dans <code>wp-config.php</code></dt>
+            <dd>Préparé sur une copie, symptôme observé (« Erreur lors de la connexion à la base de données »), configuration valide restaurée, site de nouveau accessible. Objectif : savoir reconnaître ce message et sa cause.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h2>Compétences mobilisées (bloc 1)</h2>
+      <ul>
+        <li><span class="comp-id">C1.1</span> Gérer le patrimoine informatique — sauvegarde avant migration, fiche de référence, documentation.</li>
+        <li><span class="comp-id">C1.3</span> Développer la présence en ligne — mise en ligne d'un site, adresses, permaliens, comptes et droits.</li>
+        <li><span class="comp-id">C1.5</span> Mettre à disposition un service — transfert sécurisé, configuration, recette, diagnostic.</li>
+      </ul>
+
+      <h2>Preuves</h2>
+      <ul class="proofs">
+        <li><a href="../documents/migration-wordpress-mds-conseils.pdf">Documentation technique complète (PDF, 32 pages)</a> — procédure, captures, incidents, diagrammes UML.</li>
+        <li>Schéma de déploiement ci-dessus.</li>
+      </ul>
+
+      <h2>Bilan</h2>
+      <p>Ce qui reste : demander le certificat HTTPS et passer les adresses en <code>https</code>, puis nettoyer les fichiers envoyés par erreur et l'installation de démonstration. Ce que je retiens : une migration se prépare par une fiche de référence et se termine par une recette contre cette fiche ; entre les deux, chaque erreur a été une occasion d'écrire une règle que j'applique depuis.</p>
+
+      <p><a href="../realisations.html">← Toutes les réalisations</a></p>
+      <footer class="footer">© 2026 Kilian Denechaud · Portfolio réalisé en HTML/CSS, hébergé sur GitHub Pages.</footer>
+    </div>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
