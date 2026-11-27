@@ -48,44 +48,63 @@
 
       <h2>L'objectif</h2>
       <figure class="diagram">
-<svg viewBox="0 0 800 300" role="img" aria-label="Architecture NeoDesk V1 : mon poste accède en HTTPS à une VM Ubuntu qui contient trois conteneurs Docker en chaîne, proxy Nginx, application Flask et base PostgreSQL, avec une sauvegarde exportée hors de la VM">
+<svg viewBox="0 0 1000 380" role="img" aria-label="Architecture NeoDesk V1 : mon poste accède en HTTPS à une VM Ubuntu qui contient trois conteneurs Docker en chaîne, proxy Nginx, application Flask et base PostgreSQL, un volume de données, et une sauvegarde exportée hors de la VM">
   <defs>
     <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+    <marker id="a1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7A7A"/></marker>
   </defs>
 
-  <rect x="20" y="100" width="150" height="60" rx="6" class="box"/>
-  <text x="95" y="136" text-anchor="middle" class="t-b">Mon poste</text>
+  <!-- poste -->
+  <rect x="20" y="110" width="200" height="110" rx="6" class="box"/>
+  <text x="120" y="142" text-anchor="middle" class="t-b">Mon poste</text>
+  <text x="120" y="166" text-anchor="middle" class="t-s">navigateur · SSH</text>
+  <text x="120" y="192" text-anchor="middle" class="t-mono">neodesk.test</text>
 
-  <path d="M170 130 H218" class="ln" marker-end="url(#a1)"/>
+  <path d="M220 160 H278" class="ln" marker-end="url(#a1)"/>
+  <text x="249" y="150" text-anchor="middle" class="t-mono">443</text>
 
-  <rect x="220" y="30" width="560" height="250" rx="8" class="zone"/>
-  <rect x="220" y="30" width="560" height="40" rx="8" class="box-dark"/>
-  <text x="500" y="56" text-anchor="middle" class="t-w">VM Ubuntu · Docker</text>
+  <!-- VM -->
+  <rect x="280" y="30" width="700" height="320" rx="8" class="zone"/>
+  <rect x="280" y="30" width="700" height="42" rx="8" class="box-dark"/>
+  <text x="300" y="58" class="t-w">VM Ubuntu 24.04 · Docker</text>
+  <text x="960" y="58" text-anchor="end" class="t-s" style="fill:#D9D9D9">trois services · versions figées</text>
 
-  <rect x="250" y="100" width="150" height="60" rx="6" class="box-red"/>
-  <text x="325" y="136" text-anchor="middle" class="t-b">Nginx</text>
+  <rect x="305" y="110" width="200" height="110" rx="6" class="box-red"/>
+  <text x="405" y="142" text-anchor="middle" class="t-b">Nginx</text>
+  <text x="405" y="166" text-anchor="middle" class="t-s">TLS · mot de passe</text>
+  <text x="405" y="192" text-anchor="middle" class="t-s">publie 80 et 443</text>
 
-  <path d="M400 130 H438" class="ln" marker-end="url(#a1)"/>
+  <path d="M505 160 H548" class="ln" marker-end="url(#a1)"/>
+  <text x="527" y="150" text-anchor="middle" class="t-mono">8000</text>
 
-  <rect x="440" y="100" width="150" height="60" rx="6" class="box"/>
-  <text x="515" y="136" text-anchor="middle" class="t-b">Flask</text>
+  <rect x="550" y="110" width="170" height="110" rx="6" class="box"/>
+  <text x="635" y="142" text-anchor="middle" class="t-b">Flask</text>
+  <text x="635" y="166" text-anchor="middle" class="t-s">Gunicorn</text>
+  <text x="635" y="192" text-anchor="middle" class="t-s">aucun port publié</text>
 
-  <path d="M590 130 H628" class="ln" marker-end="url(#a1)"/>
+  <path d="M720 160 H778" class="ln" marker-end="url(#a1)"/>
+  <text x="749" y="150" text-anchor="middle" class="t-mono">5432</text>
 
-  <rect x="630" y="100" width="130" height="60" rx="6" class="box"/>
-  <text x="695" y="136" text-anchor="middle" class="t-b">PostgreSQL</text>
+  <rect x="780" y="110" width="180" height="110" rx="6" class="box"/>
+  <text x="870" y="142" text-anchor="middle" class="t-b">PostgreSQL 16</text>
+  <text x="870" y="166" text-anchor="middle" class="t-s">données</text>
+  <text x="870" y="192" text-anchor="middle" class="t-s">aucun port publié</text>
 
-  <path d="M695 160 V200" class="ln" marker-end="url(#a1)"/>
-  <rect x="610" y="202" width="150" height="50" rx="6" class="box"/>
-  <text x="685" y="233" text-anchor="middle" class="t">Volume</text>
+  <path d="M870 220 V258" class="ln" marker-end="url(#a1)"/>
+  <rect x="780" y="260" width="180" height="64" rx="6" class="box"/>
+  <text x="870" y="287" text-anchor="middle" class="t-b" style="font-size:17px">Volume</text>
+  <text x="870" y="310" text-anchor="middle" class="t-s">données persistantes</text>
 
-  <path d="M610 227 H422" class="ln-dash" marker-end="url(#a1)"/>
-  <rect x="250" y="202" width="170" height="50" rx="6" class="box"/>
-  <text x="335" y="233" text-anchor="middle" class="t">Sauvegarde</text>
-  <path d="M250 227 H172" class="ln-dash" marker-end="url(#a1)"/>
-  <text x="95" y="232" text-anchor="middle" class="t-s">export hors VM</text>
+  <path d="M780 292 H527" class="ln-dash" marker-end="url(#a1g)"/>
+  <rect x="305" y="260" width="220" height="64" rx="6" class="box"/>
+  <text x="415" y="287" text-anchor="middle" class="t-b" style="font-size:17px">Sauvegarde</text>
+  <text x="415" y="310" text-anchor="middle" class="t-s">chaque nuit à 2 h</text>
+
+  <path d="M305 292 H222" class="ln-dash" marker-end="url(#a1g)"/>
+  <text x="120" y="286" text-anchor="middle" class="t-r">export hors VM</text>
+  <text x="120" y="310" text-anchor="middle" class="t-s">restauration chronométrée</text>
 </svg>
-<figcaption><strong>NeoDesk V1.</strong> Une VM Linux et trois conteneurs en chaîne : Nginx reçoit les requêtes en HTTPS avec mot de passe et publie seul des ports, Flask porte l'application, PostgreSQL garde les données dans un volume. Une sauvegarde est exportée chaque nuit hors de la VM, et la restauration a été jouée et chronométrée. Cinq jours, 35 heures, notée sur 100.</figcaption>
+<figcaption>Architecture NeoDesk V1. Une VM, trois conteneurs en chaîne, un volume pour les données, une sauvegarde exportée hors de la VM. Cinq jours, 35 heures, notée sur 100. Point de départ de la progression vers la V4.</figcaption>
 </figure>
       <p>Un portail de gestion de parc informatique et de suivi des incidents : deux écrans, deux tables, cinq parcours utilisateur. Le périmètre est volontairement petit : ce qui est noté, c'est la qualité du raisonnement, pas la quantité de fonctionnalités.</p>
 

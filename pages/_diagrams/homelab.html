@@ -1,37 +1,58 @@
 <figure class="diagram">
-<svg viewBox="0 0 800 330" role="img" aria-label="Homelab : mes appareils accèdent sur le réseau local à un Raspberry Pi 4 qui héberge deux services Docker, Nextcloud et la veille IA ; les données sont sur un disque externe branché via un hub alimenté">
+<svg viewBox="0 0 1000 430" role="img" aria-label="Homelab : mes appareils accèdent sur le réseau local à un Raspberry Pi 4 sous Raspberry Pi OS Lite avec Docker, qui héberge Nextcloud avec MariaDB et le service de veille IA ; les données sont sur un disque externe branché via un hub alimenté">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
     <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker>
   </defs>
 
-  <rect x="20" y="110" width="170" height="70" rx="6" class="box"/>
-  <text x="105" y="142" text-anchor="middle" class="t-b">Mes appareils</text>
-  <text x="105" y="166" text-anchor="middle" class="t-s">PC · iPhone</text>
+  <!-- appareils -->
+  <rect x="20" y="120" width="200" height="130" rx="6" class="box"/>
+  <text x="120" y="152" text-anchor="middle" class="t-b">Mes appareils</text>
+  <text x="120" y="178" text-anchor="middle" class="t-s">PC · iPhone</text>
+  <text x="120" y="202" text-anchor="middle" class="t-s">réseau local</text>
+  <text x="120" y="230" text-anchor="middle" class="t-mono">homelab.local</text>
 
-  <path d="M190 145 H248" class="ln" marker-end="url(#ah)"/>
+  <path d="M220 160 H318" class="ln" marker-end="url(#ah)"/>
+  <text x="270" y="150" text-anchor="middle" class="t-mono">8080</text>
+  <path d="M220 210 H318" class="ln" marker-end="url(#ah)"/>
+  <text x="270" y="200" text-anchor="middle" class="t-mono">8081 · ssh</text>
 
-  <rect x="250" y="30" width="530" height="280" rx="8" class="zone"/>
-  <rect x="250" y="30" width="530" height="40" rx="8" class="box-dark"/>
-  <text x="515" y="56" text-anchor="middle" class="t-w">Raspberry Pi 4 · Docker</text>
+  <!-- Pi -->
+  <rect x="320" y="30" width="660" height="380" rx="8" class="zone"/>
+  <rect x="320" y="30" width="660" height="42" rx="8" class="box-dark"/>
+  <text x="340" y="58" class="t-w">Raspberry Pi 4 · 4 Go</text>
+  <text x="960" y="58" text-anchor="end" class="t-s" style="fill:#D9D9D9">Raspberry Pi OS Lite · headless · Docker</text>
 
-  <rect x="280" y="100" width="220" height="70" rx="6" class="box-red"/>
-  <text x="390" y="132" text-anchor="middle" class="t-b">Nextcloud</text>
-  <text x="390" y="156" text-anchor="middle" class="t-s">photos, fichiers</text>
+  <!-- Nextcloud -->
+  <rect x="345" y="100" width="290" height="130" rx="6" class="box-red"/>
+  <text x="490" y="132" text-anchor="middle" class="t-b">Nextcloud</text>
+  <text x="490" y="156" text-anchor="middle" class="t-s">stockage privé, photos</text>
+  <line x1="365" y1="172" x2="615" y2="172" class="ln-dash"/>
+  <text x="490" y="196" text-anchor="middle" class="t-b" style="font-size:17px">MariaDB</text>
+  <text x="490" y="218" text-anchor="middle" class="t-s">base de Nextcloud</text>
 
-  <rect x="530" y="100" width="220" height="70" rx="6" class="box"/>
-  <text x="640" y="132" text-anchor="middle" class="t-b">Veille IA</text>
-  <text x="640" y="156" text-anchor="middle" class="t-s">chaque jour à 6 h</text>
+  <!-- veille -->
+  <rect x="645" y="100" width="315" height="130" rx="6" class="box"/>
+  <text x="802" y="132" text-anchor="middle" class="t-b">Veille IA</text>
+  <text x="802" y="156" text-anchor="middle" class="t-s">agrégateur RSS · Python</text>
+  <text x="802" y="180" text-anchor="middle" class="t-s">blogs éditeurs · presse · arXiv</text>
+  <text x="802" y="210" text-anchor="middle" class="t-r">régénéré chaque jour à 6 h</text>
 
-  <path d="M390 170 V208" class="ln" marker-end="url(#ah)"/>
-  <rect x="280" y="210" width="220" height="70" rx="6" class="box"/>
-  <text x="390" y="242" text-anchor="middle" class="t-b">Disque 1 To</text>
-  <text x="390" y="266" text-anchor="middle" class="t-s">monté au démarrage</text>
+  <text x="650" y="262" text-anchor="middle" class="t-s">deux piles Docker Compose indépendantes</text>
 
-  <rect x="530" y="210" width="220" height="70" rx="6" class="box-red"/>
-  <text x="640" y="242" text-anchor="middle" class="t-b">Hub alimenté</text>
-  <text x="640" y="266" text-anchor="middle" class="t-s">correction de l'incident</text>
-  <path d="M530 245 H502" class="ln-red" marker-end="url(#ahr)"/>
+  <!-- disque -->
+  <path d="M490 230 V296" class="ln" marker-end="url(#ah)"/>
+  <rect x="345" y="298" width="290" height="90" rx="6" class="box"/>
+  <text x="490" y="326" text-anchor="middle" class="t-b" style="font-size:17px">Disque USB 3.0 · 1 To</text>
+  <text x="490" y="350" text-anchor="middle" class="t-mono">ext4 · /mnt/stockage</text>
+  <text x="490" y="374" text-anchor="middle" class="t-s">monté par UUID dans /etc/fstab</text>
+
+  <!-- hub -->
+  <rect x="645" y="298" width="315" height="90" rx="6" class="box-red"/>
+  <text x="802" y="326" text-anchor="middle" class="t-b" style="font-size:17px">Hub USB alimenté</text>
+  <text x="802" y="350" text-anchor="middle" class="t-s">correction de l'incident :</text>
+  <text x="802" y="374" text-anchor="middle" class="t-s">port du Pi sous-alimenté</text>
+  <path d="M645 343 H637" class="ln-red" marker-end="url(#ahr)"/>
 </svg>
-<figcaption><strong>Mon homelab.</strong> Un Raspberry Pi 4 sous Raspberry Pi OS Lite, administré en SSH, qui héberge deux piles Docker Compose indépendantes : Nextcloud (avec sa base MariaDB) pour le stockage privé, et le service de veille IA régénéré chaque matin. Les données sont sur un disque externe de 1 To, monté automatiquement au démarrage par UUID. Le hub USB alimenté a corrigé l'incident de départ : le port du Pi ne fournissait pas assez de courant au disque.</figcaption>
+<figcaption>Mon homelab : un Raspberry Pi 4 qui héberge Nextcloud et le service de veille IA, avec un disque externe sur hub alimenté. Administré en SSH, 1 à 2 h par semaine.</figcaption>
 </figure>
